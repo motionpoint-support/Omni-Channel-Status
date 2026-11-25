@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Omni-Channel Status</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;family=Lexend:wght@400;500;600;700&amp;family=Lato:wght@400;700;900&amp;display=swap">
+<style>
+body{margin:0;font-family:'Lato',system-ui,sans-serif;background:#0E1B2E;color:#0B2545}
+a{color:#1466F0}a:hover{color:#0B4FC0}
+.stage *{box-sizing:border-box}
+.mono{font-family:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace}
+.disp{font-family:'Lexend','Lato',sans-serif}
+.paused,.paused *{animation-play-state:paused !important}
+.sh{position:absolute;left:40px;top:-4px}
+.h2{font-family:'Lexend','Lato',sans-serif;font-size:30px;font-weight:700;color:#0B2545}
+.h2s{font-size:18px;color:#3B4F6B}
+.sc{position:absolute;top:66px;height:86px;border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.sr{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.sn{font-family:'Lexend','Lato',sans-serif;width:30px;height:30px;border-radius:15px;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;flex-shrink:0}
+.st{font-size:16px;font-weight:900;color:#0B2545;line-height:1.2}
+.tg{display:inline-flex;align-items:center;height:22px;padding:0 10px;border-radius:11px;color:#FFFFFF;font-size:11px;font-weight:900;letter-spacing:.03em;white-space:nowrap}
+.mk{position:absolute;right:-9px;bottom:-11px}
+.panel{position:absolute;left:40px;top:170px;width:1200px;height:460px;border-radius:22px;background:#FFFFFF;box-shadow:0 14px 36px rgba(11,37,69,.10);overflow:hidden}
+.win{position:absolute;left:0;top:0;width:1200px;height:460px;background:#FFFFFF}
+.ill{position:absolute;left:26px;top:26px;width:470px;height:408px;border-radius:18px;overflow:hidden}
+.tc{position:absolute;left:530px;top:30px;width:640px;display:flex;flex-direction:column;gap:12px}
+.eb{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.tt{font-family:'Lexend','Lato',sans-serif;font-size:28px;font-weight:700;color:#0B2545;line-height:1.2;margin-bottom:2px}
+.bl{display:flex;gap:12px;align-items:flex-start}
+.bn{width:26px;height:26px;border-radius:13px;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.bt{font-size:19px;line-height:1.4;color:#0B2545;font-weight:700}
+.lp{align-self:flex-start;margin-top:10px;height:46px;padding:0 20px 0 10px;border-radius:23px;display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:900}
+.ex{margin-top:6px;border-radius:14px;background:#FFF7F0;border:2px dashed #C2410C;padding:12px 16px;display:flex;flex-direction:column;gap:6px}
+.exh{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#9A3412}
+.ext{font-size:17px;line-height:1.45;font-weight:700;color:#0B2545}
+.wc{position:absolute;background:#FFFFFF;border-radius:14px;box-shadow:0 10px 24px rgba(11,37,69,.14);overflow:hidden}
+.bar{height:30px;background:#E9EEF5;display:flex;align-items:center;gap:5px;padding:0 10px}
+.dot{width:8px;height:8px;border-radius:4px}
+.url{margin-left:6px;flex-grow:1;height:18px;border-radius:9px;background:#FFFFFF;font-size:11px;color:#3B4F6B;padding:0 8px;line-height:18px;white-space:nowrap;overflow:hidden}
+.ln{height:8px;border-radius:4px;background:#E3E9F2}
+.lab{font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#5A6B84}
+.fld{height:32px;border-radius:8px;border:2px solid #C9D3E1;display:flex;align-items:center;padding:0 10px;font-size:13px;color:#0B2545}
+.av{position:absolute}
+@keyframes panX{0%,15%{transform:translateX(0)}85%,100%{transform:translateX(-1264px)}}
+.shot{position:absolute;left:26px;top:26px;width:700px;height:408px;border-radius:14px;background:#EEF2F8;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tc2{position:absolute;left:752px;top:30px;width:424px;display:flex;flex-direction:column;gap:12px}
+.call{margin-top:6px;border-radius:14px;background:#1466F0;color:#FFFFFF;padding:14px 18px;display:flex;flex-direction:column;gap:4px}
+.rz{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:16px;background:#FFF7F0;border:2px solid #C2410C;color:#7C2D12;font-size:14px;font-weight:900;white-space:nowrap}
+.ch{height:40px;padding:0 16px;border-radius:20px;background:#FFFFFF;display:inline-flex;align-items:center;font-size:15px;font-weight:900}
+.row{height:44px;border-radius:12px;background:#FFFFFF;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:16px;font-weight:700;color:#0B2545;box-shadow:0 4px 10px rgba(11,37,69,.06)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeOut{from{opacity:1}to{opacity:0}}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fromL{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+@keyframes fromR{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+@keyframes zoomIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+@keyframes win{0%{opacity:0;transform:translateY(14px)}9%{opacity:1;transform:none}90%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(20,102,240,.45),0 18px 40px rgba(11,37,69,.14)}50%{box-shadow:0 0 0 16px rgba(20,102,240,0),0 18px 40px rgba(11,37,69,.14)}}
+@keyframes warnPulse{0%,100%{box-shadow:0 0 0 0 rgba(234,88,12,.55)}50%{box-shadow:0 0 0 12px rgba(234,88,12,0)}}
+@keyframes press{0%,100%{transform:scale(1)}50%{transform:scale(.94)}}
+@keyframes typeIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes stamp{0%{opacity:0;transform:scale(1.7) rotate(-7deg)}60%{opacity:1;transform:scale(.95) rotate(-7deg)}100%{opacity:1;transform:scale(1) rotate(-7deg)}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes march{to{stroke-dashoffset:-72}}
+@keyframes arc{from{stroke-dashoffset:302}to{stroke-dashoffset:0}}
+@keyframes pass{from{transform:translateX(0)}to{transform:translateX(196px)}}
+@keyframes toL{from{opacity:1;transform:none}to{opacity:0;transform:translate(-320px,250px) scale(.35)}}
+@keyframes toR{from{opacity:1;transform:none}to{opacity:0;transform:translate(320px,250px) scale(.35)}}
+@keyframes hiO{0%{background:#FFFFFF}100%{background:#FFF1E6;box-shadow:0 0 0 3px #C2410C}}
+@keyframes toGrey{to{background:#94A3B8}}
+@keyframes litRing{0%{box-shadow:0 0 0 0 currentColor;transform:none}8%,92%{box-shadow:0 0 0 4px currentColor,0 16px 30px rgba(11,37,69,.18);transform:translateY(-6px)}100%{box-shadow:0 0 0 0 transparent;transform:none}}
+.ctl{height:44px;min-width:44px;padding:0 14px;border-radius:10px;border:1px solid #2A3E5C;background:#15263F;color:#E6EEF8;font-family:'Lato',sans-serif;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}
+.ctl:hover{background:#1D3354}
+.ctl.main{background:#1466F0;border-color:#1466F0;color:#fff}
+.ctl.main:hover{background:#0B55D0}
+.chip{height:32px;padding:0 7px;letter-spacing:-.01em;border-radius:16px;border:1px solid #2A3E5C;background:transparent;color:#A9B8CC;font-family:'Lato',sans-serif;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.chip:hover{color:#fff;border-color:#4A6488}
+.chip.done{color:#D5E0EE;border-color:#34507A;background:#16304F}
+.chip.on{color:#0B2545;background:#8FD16F;border-color:#8FD16F}
+</style>
+<style>
+html,body{height:100%}
+body{display:flex;align-items:center;justify-content:center;overflow:hidden}
+#fit{width:1280px;height:870px;transform-origin:center center;flex-shrink:0}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div id="fit">
+<div style="width: 1280px; height: 870px; background: #0E1B2E; display: flex; flex-direction: column; overflow: hidden;">
+
+<!-- hidden symbol library -->
+<svg width="0" height="0" style="position: absolute; width: 0; height: 0;" aria-hidden="true">
+<defs>
+<symbol id="dc-customer" viewBox="0 0 200 200">
+<path d="M58 88 C52 38 148 38 142 88 L146 124 C132 132 124 116 122 104 L78 104 C76 116 68 132 54 124 Z" fill="#3B2A26"></path>
+<path d="M40 200 C40 150 66 128 100 128 C134 128 160 150 160 200 Z" fill="#23A094"></path>
+<path d="M84 129 L100 152 L116 129 Z" fill="#E6F6F3"></path>
+<rect x="89" y="104" width="22" height="28" rx="8" fill="#E2A77F"></rect>
+<ellipse cx="100" cy="82" rx="32" ry="36" fill="#F1C39E"></ellipse>
+<path d="M66 76 C68 42 132 40 136 78 C118 64 94 60 70 80 Z" fill="#3B2A26"></path>
+<circle cx="88" cy="87" r="3.8" fill="#1F2937"></circle>
+<circle cx="112" cy="87" r="3.8" fill="#1F2937"></circle>
+<circle cx="79" cy="98" r="5.5" fill="#F29A86" opacity=".45"></circle>
+<circle cx="121" cy="98" r="5.5" fill="#F29A86" opacity=".45"></circle>
+<path d="M90 102 Q100 109 110 102" stroke="#A0523D" stroke-width="3" fill="none" stroke-linecap="round"></path>
+</symbol>
+<symbol id="dc-agent" viewBox="0 0 200 200">
+<path d="M40 200 C40 150 66 128 100 128 C134 128 160 150 160 200 Z" fill="#1466F0"></path>
+<path d="M84 129 L100 150 L116 129 Z" fill="#FFFFFF"></path>
+<rect x="89" y="104" width="22" height="28" rx="8" fill="#B97A55"></rect>
+<ellipse cx="68" cy="88" rx="7" ry="10" fill="#C98B63"></ellipse>
+<ellipse cx="132" cy="88" rx="7" ry="10" fill="#C98B63"></ellipse>
+<ellipse cx="100" cy="82" rx="32" ry="36" fill="#D39A72"></ellipse>
+<path d="M67 80 C62 42 138 40 133 80 C126 60 80 58 67 80 Z" fill="#1F1A17"></path>
+<circle cx="88" cy="87" r="3.8" fill="#1F2937"></circle>
+<circle cx="112" cy="87" r="3.8" fill="#1F2937"></circle>
+<path d="M89 101 Q100 109 111 101" stroke="#7A3B2A" stroke-width="3" fill="none" stroke-linecap="round"></path>
+</symbol>
+<symbol id="dc-server" viewBox="0 0 120 150">
+<rect x="10" y="6" width="100" height="40" rx="8" fill="#243B5E"></rect>
+<rect x="10" y="54" width="100" height="40" rx="8" fill="#2E4A73"></rect>
+<rect x="10" y="102" width="100" height="40" rx="8" fill="#243B5E"></rect>
+<circle cx="28" cy="26" r="5" fill="#8FD16F"></circle><circle cx="28" cy="74" r="5" fill="#8FD16F"></circle><circle cx="28" cy="122" r="5" fill="#8FD16F"></circle>
+<rect x="46" y="22" width="50" height="8" rx="4" fill="#5B7BA6"></rect><rect x="46" y="70" width="50" height="8" rx="4" fill="#5B7BA6"></rect><rect x="46" y="118" width="50" height="8" rx="4" fill="#5B7BA6"></rect>
+</symbol>
+<symbol id="dc-check" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="11" fill="#3E9B2F"></circle>
+<path d="M6.5 12.5 L10.3 16.2 L17.5 8.6" stroke="#FFFFFF" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+</symbol>
+<symbol id="dc-x" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="11" fill="#C2410C"></circle>
+<path d="M8 8l8 8M16 8l-8 8" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"></path>
+</symbol>
+<symbol id="dc-warn" viewBox="0 0 24 24">
+<path d="M12 3 L22 20.5 H2 Z" fill="#F2A93B" stroke="#8A5200" stroke-width="1.4" stroke-linejoin="round"></path>
+<path d="M12 9.5 V14.5" stroke="#5A3500" stroke-width="2.2" stroke-linecap="round"></path>
+<circle cx="12" cy="17.4" r="1.3" fill="#5A3500"></circle>
+</symbol>
+<symbol id="dc-ticket" viewBox="0 0 24 24">
+<path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4z" fill="none" stroke="currentColor" stroke-width="1.8"></path>
+<path d="M9 5v14" stroke="currentColor" stroke-width="1.8" stroke-dasharray="2 2.4"></path>
+</symbol>
+<symbol id="dc-clock" viewBox="0 0 24 24">
+<circle cx="12" cy="13" r="8.5" fill="none" stroke="currentColor" stroke-width="1.9"></circle>
+<path d="M12 8.5V13l3 2M10 2.5h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></path>
+</symbol>
+<symbol id="dc-phone" viewBox="0 0 24 24">
+<path d="M5 3.5h3.5l2 5-2.5 1.6a11 11 0 0 0 5.4 5.4l1.6-2.5 5 2v3.5a2 2 0 0 1-2 2A17 17 0 0 1 3 5.5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"></path>
+</symbol>
+<symbol id="dc-cal" viewBox="0 0 24 24">
+<rect x="3" y="5" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"></rect>
+<path d="M16 3v4M8 3v4M3 10h18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></path>
+</symbol>
+<symbol id="dc-mail" viewBox="0 0 24 24">
+<rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"></rect>
+<path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"></path>
+</symbol>
+<symbol id="dc-lock" viewBox="0 0 24 24">
+<rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"></rect>
+<path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.9"></path>
+<circle cx="12" cy="15.6" r="1.6" fill="currentColor"></circle>
+</symbol>
+<symbol id="dc-doc" viewBox="0 0 40 48">
+<path d="M4 4h22l10 10v30H4z" fill="#FFFFFF" stroke="#6D4AE0" stroke-width="2.4" stroke-linejoin="round"></path>
+<path d="M26 4v10h10" fill="none" stroke="#6D4AE0" stroke-width="2.4" stroke-linejoin="round"></path>
+<path d="M11 24h18M11 31h18M11 38h12" stroke="#B9A8F2" stroke-width="3" stroke-linecap="round"></path>
+</symbol>
+<symbol id="dc-img" viewBox="0 0 24 24">
+<rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"></rect>
+<circle cx="9" cy="9.5" r="1.8" fill="currentColor"></circle>
+<path d="M3.5 17l5-5 4 4 3-3 5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"></path>
+</symbol>
+<symbol id="dc-play" viewBox="0 0 24 24">
+<path d="M7 4.5v15l12-7.5z" fill="currentColor"></path>
+</symbol>
+<symbol id="dc-edit" viewBox="0 0 24 24">
+<path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"></path>
+<path d="M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.9"></path>
+</symbol>
+</defs>
+</svg>
+
+<!-- ===================== STAGE ===================== -->
+<div id="stage" class="stage" style="position: relative; width: 1280px; height: 720px; overflow: hidden; background: #F3F6FB; flex-shrink: 0;">
+
+<div style="position: absolute; left: -160px; top: -200px; width: 560px; height: 560px; border-radius: 50%; background: #E6EEFA;"></div>
+<div style="position: absolute; right: -120px; bottom: -220px; width: 520px; height: 520px; border-radius: 50%; background: #EAF5E4;"></div>
+
+<div style="position: absolute; left: 28px; top: 14px; display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 700; color: #3B4F6B; letter-spacing: .02em;">
+<span id="steps" style="display: contents;"></span>
+<span class="disp" style="font-weight: 700; color: #0B2545; font-size: 16px;">MotionPoint Support</span>
+<span style="width: 4px; height: 4px; border-radius: 2px; background: #94A3B8;"></span>
+<span>New Agent Training &middot; Omni-Channel</span>
+</div>
+
+<!-- ============ SCENE 0 · INTRO ============ -->
+<template id="scene-0">
+<div style="position: absolute; left: 0; top: 72px; width: 1280px; height: 648px;">
+<div style="position: absolute; left: 0; top: 40px; width: 1280px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;"><div style="font-size: 16px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: #3E8A2A; animation: up .8s .4s both;">Customer Support &middot; New Agent Training</div><h1 class="disp" style="margin: 0; font-size: 58px; line-height: 1.05; font-weight: 700; color: #0B2545; animation: up .9s .9s both;">Your Omni-Channel Status</h1><p style="margin: 0; font-size: 23px; color: #3B4F6B; max-width: 1040px; animation: up .9s 1.6s both;">The right status means cases reach you, and the team stays balanced.</p></div>
+<div style="position: absolute; left: 40px; top: 250px; width: 280px; height: 180px; border-radius: 16px; background: #E3F4E5; border: 3px solid #2E7D32; padding: 14px 18px; display: flex; flex-direction: column; justify-content: center; gap: 6px; animation: pop .55s 4.5s both;"><span class="eb" style="color: #2E7D32;">Available - Case</span><span style="font-size: 17px; font-weight: 700; color: #0B2545; line-height: 1.4;">Your default. New cases come to you.</span></div>
+<div style="position: absolute; left: 340px; top: 250px; width: 280px; height: 180px; border-radius: 16px; background: #FCE3CC; border: 3px solid #C2410C; padding: 14px 18px; display: flex; flex-direction: column; justify-content: center; gap: 6px; animation: pop .55s 7s both;"><span class="eb" style="color: #C2410C;">Busy</span><span style="font-size: 17px; font-weight: 700; color: #0B2545; line-height: 1.4;">Bridge calls, the email shift, or covering as Buddy.</span></div>
+<div style="position: absolute; left: 640px; top: 250px; width: 280px; height: 180px; border-radius: 16px; background: #FCE3CC; border: 3px solid #C2410C; padding: 14px 18px; display: flex; flex-direction: column; justify-content: center; gap: 6px; animation: pop .55s 9.5s both;"><span class="eb" style="color: #C2410C;">On Break</span><span style="font-size: 17px; font-weight: 700; color: #0B2545; line-height: 1.4;">Your 60-minute lunch, and your two 15-minute breaks.</span></div>
+<div style="position: absolute; left: 940px; top: 250px; width: 300px; height: 180px; border-radius: 16px; background: #EEF1F5; border: 3px solid #5B6474; padding: 14px 18px; display: flex; flex-direction: column; justify-content: center; gap: 6px; animation: pop .55s 12s both;"><span class="eb" style="color: #5B6474;">Offline</span><span style="font-size: 17px; font-weight: 700; color: #0B2545; line-height: 1.4;">End of shift. Done for the day.</span></div>
+<div style="position: absolute; left: 160px; top: 466px; width: 960px; height: 100px; border-radius: 20px; background: #0B2545; color: #FFFFFF; display: flex; align-items: center; gap: 18px; padding: 0 30px; animation: up .7s 16s both;"><svg width="40" height="40" style="flex-shrink: 0; color: #FFD27A;"><use href="#dc-check"></use></svg><span style="font-size: 21px; font-weight: 900; line-height: 1.4;">Use the Status cheat sheet button at the top of this page anytime.</span></div>
+</div>
+</template>
+
+<!-- ============ SCENE 1 · URGENT? ============ -->
+<template id="scene-1">
+<div style="position: absolute; left: 0; top: 72px; width: 1280px; height: 648px;">
+<div class="sh" style="animation: up .6s .2s both;"><div class="h2">Part 1: Find Omni-Channel, and how it works</div><div class="h2s">Your status decides whether new cases reach you.</div></div>
+<div class="sc" style="left: 40px; width: 592px; background: #DCE7F7; color: #1466F0; animation: up .6s 1.4s both, litRing 22s 4s both;"><div class="sr"><span class="sn" style="background: #1466F0;">1</span><span class="tg" style="background: #1466F0;">Bottom bar</span></div><div class="st">Find it</div><svg class="mk" width="28" height="28" style="animation: pop .5s 25.4s both;"><use href="#dc-check"></use></svg></div>
+<div class="sc" style="left: 648px; width: 592px; background: #E3F4E5; color: #2E7D32; animation: up .6s 1.6s both, litRing 22s 26s both;"><div class="sr"><span class="sn" style="background: #2E7D32;">2</span><span class="tg" style="background: #2E7D32;">Routing</span></div><div class="st">How it works</div><svg class="mk" width="28" height="28" style="animation: pop .5s 47.4s both;"><use href="#dc-check"></use></svg></div>
+<div class="panel" style="animation: up .7s 2.2s both;">
+<div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; color: #8A99AD; animation: fadeOut .5s 3.8s forwards;">First, where is it?</div>
+<div class="win" style="animation: win 22s 4s both;">
+<div class="shot" style="background: #DCE7F7; display: block;"><div class="wc" style="left: 20px; top: 14px; width: 660px; height: 364px; background: #FFFFFF; overflow: hidden; animation: zoomIn .6s 4.5s both;"><div style="position: relative; height: 100%; background: #FFF;"><div style="position: absolute; left: 14px; top: 12px; width: 330px; height: 300px; border: 1px solid #DCE1E8; border-radius: 6px; background: #FFF; animation: up .5s 4.5s both;"><div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 2px solid #5867E8; font-size: 13px; color: #0B2545;"><span style="color: #C2410C;">&#9741;</span>Omni-Channel<span style="margin-left: auto;">&#9881;</span></div><div style="margin: 10px; padding: 10px; border: 1px solid #DCE1E8; border-radius: 6px; display: flex; align-items: center; gap: 10px;"><b style="font-size: 14px; color: #0B2545;">Offline</b><span style="margin-left: auto; padding: 3px 8px; border: 1px solid #8A99AD; border-radius: 4px; display: inline-flex; gap: 6px; align-items: center; background: #FFF4D6;"><span style="width: 12px; height: 12px; border-radius: 6px; background: #FFFFFF; border: 1.5px solid #5B6474; display: inline-block; flex-shrink: 0;"></span> &#9662;</span></div><div style="padding: 6px 12px; font-size: 13px; font-weight: 700; color: #0B2545; border-bottom: 2px solid #1466F0; display: inline-block; margin-left: 10px;">Inbox (0)</div><div style="position: absolute; left: 120px; top: 92px; width: 200px; background: #FFF; border: 1px solid #8A99AD; border-radius: 6px; box-shadow: 0 10px 22px rgba(0,0,0,.18); z-index: 3; animation: pop .45s 5s both;"><div style="display: flex; gap: 10px; align-items: center; padding: 8px 12px; font-size: 13.5px; color: #0B2545; background: #FFF4D6; box-shadow: inset 0 0 0 3px #F6A600; font-weight: 700; animation: pop .45s 13s both;"><span style="width: 12px; height: 12px; border-radius: 6px; background: #2E7D32; border: 1.5px solid #5B6474; display: inline-block; flex-shrink: 0;"></span>Available - Case</div><div style="display: flex; gap: 10px; align-items: center; padding: 8px 12px; font-size: 13.5px; color: #0B2545;"><span style="width: 12px; height: 12px; border-radius: 6px; background: #E8892B; border: 1.5px solid #5B6474; display: inline-block; flex-shrink: 0;"></span>Busy</div><div style="display: flex; gap: 10px; align-items: center; padding: 8px 12px; font-size: 13.5px; color: #0B2545;"><span style="width: 12px; height: 12px; border-radius: 6px; background: #E8892B; border: 1.5px solid #5B6474; display: inline-block; flex-shrink: 0;"></span>On Break</div><div style="display: flex; gap: 10px; align-items: center; padding: 8px 12px; font-size: 13.5px; color: #0B2545;"><span style="width: 12px; height: 12px; border-radius: 6px; background: #FFFFFF; border: 1.5px solid #5B6474; display: inline-block; flex-shrink: 0;"></span>Offline</div></div></div><div style="position: absolute; left: 0; right: 0; bottom: 0; height: 40px; border-top: 1px solid #DCE1E8; background: #F7F8FA; display: flex; align-items: center; gap: 14px; padding: 0 10px; font-size: 12px; color: #0B2545; white-space: nowrap; overflow: hidden;"><span style="white-space: nowrap; display: inline-flex; gap: 6px; align-items: center; padding: 4px 8px; border-radius: 4px; background: #FFF4D6; box-shadow: 0 0 0 3px #F6A600; font-weight: 700; animation: pop .45s 6s both;"><span style="color: #C2410C;">&#9741;</span>Omni-Channel (Offline)</span><span style="white-space: nowrap;">&#9889; Recent Items</span></div></div></div><div style="position: absolute; left: 300px; top: 318px; width: 34px; height: 34px; border-radius: 17px; background: #1466F0; color: #FFFFFF; border: 3px solid #FFFFFF; box-shadow: 0 4px 10px rgba(0,0,0,.25); display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 900; z-index: 4; animation: pop .45s 6.5s both;">1</div><div style="position: absolute; left: 300px; top: 48px; width: 34px; height: 34px; border-radius: 17px; background: #1466F0; color: #FFFFFF; border: 3px solid #FFFFFF; box-shadow: 0 4px 10px rgba(0,0,0,.25); display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 900; z-index: 4; animation: pop .45s 9s both;">2</div><div style="position: absolute; left: 330px; top: 104px; width: 34px; height: 34px; border-radius: 17px; background: #1466F0; color: #FFFFFF; border: 3px solid #FFFFFF; box-shadow: 0 4px 10px rgba(0,0,0,.25); display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 900; z-index: 4; animation: pop .45s 13.5s both;">3</div></div>
+<div class="tc2">
+<div class="eb" style="color: #1466F0;">Find it &middot; 1 of 2</div>
+<div class="tt" style="font-size: 26px;">The bottom bar</div>
+<div class="bl" style="animation: fromR .6s 6s both;"><span class="bn" style="background: #DCE7F7; color: #1466F0;">1</span><span class="bt" style="font-size: 18px;">In Salesforce, click Omni-Channel in the bottom bar.</span></div>
+<div class="bl" style="animation: fromR .6s 9s both;"><span class="bn" style="background: #FCE3CC; color: #C2410C;">2</span><span class="bt" style="font-size: 18px;">Click the status dropdown.</span></div>
+<div class="bl" style="animation: fromR .6s 13s both;"><span class="bn" style="background: #E5F4DE; color: #2F7A22;">3</span><span class="bt" style="font-size: 18px;">Pick your status.</span></div>
+<div class="call" style="background: #0B2545; animation: pop .5s 17s both;"><span class="lab" style="color: #FFFFFF; opacity: .8;">Tip</span><span style="font-size: 18px; font-weight: 900; line-height: 1.35;">The bottom bar always shows your current status, like Omni-Channel (Offline).</span></div>
+</div>
+</div>
+<div class="win" style="animation: win 22s 26s both;">
+<div class="shot" style="background: #E3F4E5; display: block;"><div style="position: absolute; left: 20px; top: 150px; width: 150px; height: 90px; border-radius: 16px; background: #0B2545; color: #FFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; animation: pop .5s 27s both;"><svg width="30" height="30" style="color: #FFD27A;"><use href="#dc-ticket"></use></svg><b style="font-size: 14px;">New cases</b></div><div style="position: absolute; left: 400px; top: 14px; width: 280px; height: 54px; border-radius: 14px; background: #FFF; border: 2px solid #2E7D32; display: flex; align-items: center; gap: 10px; padding: 0 14px; animation: fromR .5s 28s both;"><span style="width: 12px; height: 12px; border-radius: 6px; background: #2E7D32; border: 1.5px solid #5B6474; display: inline-block; flex-shrink: 0;"></span><b style="font-size: 14px; color: #0B2545;">You</b><span style="margin-left: auto; font-size: 12.5px; color: #3B4F6B;">Available - Case</span></div><div style="position: absolute; left: 400px; top: 80px; width: 280px; height: 54px; border-radius: 14px; background: #FFF; border: 2px solid #DCE1E8; display: flex; align-items: center; gap: 10px; padding: 0 14px; animation: fromR .5s 28.6s both;"><span style="width: 12px; height: 12px; border-radius: 6px; background: #E8892B; border: 1.5px solid #5B6474; display: inline-block; flex-shrink: 0;"></span><b style="font-size: 14px; color: #0B2545;">Agent B</b><span style="margin-left: auto; font-size: 12.5px; color: #3B4F6B;">Busy</span></div><div style="position: absolute; left: 400px; top: 146px; width: 280px; height: 54px; border-radius: 14px; background: #FFF; border: 2px solid #DCE1E8; display: flex; align-items: center; gap: 10px; padding: 0 14px; animation: fromR .5s 29.2s both;"><span style="width: 12px; height: 12px; border-radius: 6px; background: #E8892B; border: 1.5px solid #5B6474; display: inline-block; flex-shrink: 0;"></span><b style="font-size: 14px; color: #0B2545;">Agent C</b><span style="margin-left: auto; font-size: 12.5px; color: #3B4F6B;">On Break</span></div><div style="position: absolute; left: 400px; top: 212px; width: 280px; height: 54px; border-radius: 14px; background: #FFF; border: 2px solid #2E7D32; display: flex; align-items: center; gap: 10px; padding: 0 14px; animation: fromR .5s 29.8s both;"><span style="width: 12px; height: 12px; border-radius: 6px; background: #2E7D32; border: 1.5px solid #5B6474; display: inline-block; flex-shrink: 0;"></span><b style="font-size: 14px; color: #0B2545;">Agent D</b><span style="margin-left: auto; font-size: 12.5px; color: #3B4F6B;">Available - Case</span></div><svg style="position: absolute; left: 0; top: 0; width: 700px; height: 300px; overflow: visible;" viewBox="0 0 700 300"><path d="M170 195 C 280 195, 290 41, 398 41" fill="none" stroke="#2E7D32" stroke-width="4" stroke-dasharray="none" style="animation: fadeIn .5s 31s both;"/><path d="M170 195 C 280 195, 290 107, 398 107" fill="none" stroke="#C9D1DC" stroke-width="2" stroke-dasharray="6 6" style="animation: fadeIn .5s 31.3s both;"/><path d="M170 195 C 280 195, 290 173, 398 173" fill="none" stroke="#C9D1DC" stroke-width="2" stroke-dasharray="6 6" style="animation: fadeIn .5s 31.6s both;"/><path d="M170 195 C 280 195, 290 239, 398 239" fill="none" stroke="#2E7D32" stroke-width="4" stroke-dasharray="none" style="animation: fadeIn .5s 31.9s both;"/></svg><div style="position: absolute; left: 20px; top: 300px; width: 660px; height: 78px; border-radius: 20px; background: #0B2545; color: #FFFFFF; display: flex; align-items: center; gap: 18px; padding: 0 30px; animation: up .7s 35s both;"><span style="font-size: 15.5px; font-weight: 900; line-height: 1.45;">Omni-Channel only sends new cases to agents who are Available - Case. Busy, On Break or Offline: no new cases.</span></div></div>
+<div class="tc2">
+<div class="eb" style="color: #2E7D32;">How it works &middot; 2 of 2</div>
+<div class="tt" style="font-size: 26px;">Cases go to Available agents</div>
+<div class="bl" style="animation: fromR .6s 27s both;"><span class="bn" style="background: #DCE7F7; color: #1466F0;">1</span><span class="bt" style="font-size: 18px;">New cases arrive in the queue.</span></div>
+<div class="bl" style="animation: fromR .6s 31s both;"><span class="bn" style="background: #E5F4DE; color: #2F7A22;">2</span><span class="bt" style="font-size: 18px;">Omni-Channel routes them to Available agents.</span></div>
+<div class="bl" style="animation: fromR .6s 35s both;"><span class="bn" style="background: #FCE3CC; color: #C2410C;">3</span><span class="bt" style="font-size: 18px;">Other statuses get no new cases.</span></div>
+</div>
+</div>
+</div>
+</div>
+</template>
+
+<!-- ============ SCENE 2 · WHO ============ -->
+<template id="scene-2">
+<div style="position: absolute; left: 0; top: 72px; width: 1280px; height: 648px;">
+<div class="sh" style="animation: up .6s .2s both;"><div class="h2">Part 2: Available - Case</div><div class="h2s">Your default, most of the day.</div></div>
+<div class="sc" style="left: 40px; width: 592px; background: #E3F4E5; color: #2E7D32; animation: up .6s 1.4s both, litRing 22s 4s both;"><div class="sr"><span class="sn" style="background: #2E7D32;">1</span><span class="tg" style="background: #2E7D32;">Most of the time</span></div><div class="st">When</div><svg class="mk" width="28" height="28" style="animation: pop .5s 25.4s both;"><use href="#dc-check"></use></svg></div>
+<div class="sc" style="left: 648px; width: 592px; background: #E3F4E5; color: #2E7D32; animation: up .6s 1.6s both, litRing 22s 26s both;"><div class="sr"><span class="sn" style="background: #2E7D32;">2</span><span class="tg" style="background: #2E7D32;">Stay Available</span></div><div class="st">Meetings</div><svg class="mk" width="28" height="28" style="animation: pop .5s 47.4s both;"><use href="#dc-check"></use></svg></div>
+<div class="panel" style="animation: up .7s 2.2s both;">
+<div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; color: #8A99AD; animation: fadeOut .5s 3.8s forwards;">Start with the most important one.</div>
+<div class="win" style="animation: win 22s 4s both;">
+<div class="shot" style="background: #E3F4E5; display: block;"><div style="position: absolute; left: 20px; top: 14px; width: 660px; display: flex; flex-direction: column; gap: 10px;"><div style="display: flex; gap: 12px; align-items: center; height: 60px; padding: 0 16px; border-radius: 14px; background: #FFF; border: 2px solid #2E7D32; animation: up .45s 5s both;"><span style="color: #2E7D32; font-size: 20px; font-weight: 900;">&#10003;</span><span style="font-size: 15px; color: #0B2545;">Right when your shift starts.</span></div><div style="display: flex; gap: 12px; align-items: center; height: 60px; padding: 0 16px; border-radius: 14px; background: #FFF; border: 2px solid #2E7D32; animation: up .45s 6.6s both;"><span style="color: #2E7D32; font-size: 20px; font-weight: 900;">&#10003;</span><span style="font-size: 15px; color: #0B2545;">Whenever you&rsquo;re not on the email shift or the Cases Requiring Response report.</span></div><div style="display: flex; gap: 12px; align-items: center; height: 60px; padding: 0 16px; border-radius: 14px; background: #FFF; border: 2px solid #2E7D32; animation: up .45s 8.2s both;"><span style="color: #2E7D32; font-size: 20px; font-weight: 900;">&#10003;</span><span style="font-size: 15px; color: #0B2545;">Whenever you&rsquo;re not on a bridge call.</span></div><div style="display: flex; gap: 12px; align-items: center; height: 60px; padding: 0 16px; border-radius: 14px; background: #FFF; border: 2px solid #2E7D32; animation: up .45s 9.8s both;"><span style="color: #2E7D32; font-size: 20px; font-weight: 900;">&#10003;</span><span style="font-size: 15px; color: #0B2545;">During <b>Team meetings</b>: stay Available.</span></div><div style="display: flex; gap: 12px; align-items: center; height: 60px; padding: 0 16px; border-radius: 14px; background: #FFF; border: 2px solid #2E7D32; animation: up .45s 11.4s both;"><span style="color: #2E7D32; font-size: 20px; font-weight: 900;">&#10003;</span><span style="font-size: 15px; color: #0B2545;">During company <b>Town Halls</b>: stay Available.</span></div></div></div>
+<div class="tc2">
+<div class="eb" style="color: #2E7D32;">Available - Case &middot; 1 of 2</div>
+<div class="tt" style="font-size: 26px;">Your default status</div>
+<div class="bl" style="animation: fromR .6s 5s both;"><span class="bn" style="background: #E5F4DE; color: #2F7A22;">1</span><span class="bt" style="font-size: 18px;">From the start of your shift.</span></div>
+<div class="bl" style="animation: fromR .6s 6.6s both;"><span class="bn" style="background: #E5F4DE; color: #2F7A22;">2</span><span class="bt" style="font-size: 18px;">No email shift, report or bridge call.</span></div>
+<div class="bl" style="animation: fromR .6s 11.4s both;"><span class="bn" style="background: #DCE7F7; color: #1466F0;">3</span><span class="bt" style="font-size: 18px;">Even in Team meetings and Town Halls.</span></div>
+</div>
+</div>
+<div class="win" style="animation: win 22s 26s both;">
+<div class="shot" style="background: #DCE7F7; display: block;"><div class="wc" style="left: 20px; top: 14px; width: 380px; height: 364px; background: #FFFFFF; overflow: hidden; animation: zoomIn .6s 26.5s both;"><div style="position: relative; height: 100%; background: #FFF;"><div style="position: absolute; left: 14px; top: 12px; width: 330px; height: 300px; border: 1px solid #DCE1E8; border-radius: 6px; background: #FFF; animation: up .5s 26.5s both;"><div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 2px solid #5867E8; font-size: 13px; color: #0B2545;"><span style="color: #C2410C;">&#9741;</span>Omni-Channel<span style="margin-left: auto;">&#9881;</span></div><div style="margin: 10px; padding: 10px; border: 1px solid #DCE1E8; border-radius: 6px; display: flex; align-items: center; gap: 10px;"><b style="font-size: 14px; color: #0B2545;">Available - Case</b><span style="margin-left: auto; padding: 3px 8px; border: 1px solid #8A99AD; border-radius: 4px; display: inline-flex; gap: 6px; align-items: center; background: #FFF;"><span style="width: 12px; height: 12px; border-radius: 6px; background: #2E7D32; border: 1.5px solid #5B6474; display: inline-block; flex-shrink: 0;"></span> &#9662;</span></div><div style="padding: 6px 12px; font-size: 13px; font-weight: 700; color: #0B2545; border-bottom: 2px solid #1466F0; display: inline-block; margin-left: 10px;">Inbox (2)</div></div><div style="position: absolute; left: 0; right: 0; bottom: 0; height: 40px; border-top: 1px solid #DCE1E8; background: #F7F8FA; display: flex; align-items: center; gap: 14px; padding: 0 10px; font-size: 12px; color: #0B2545; white-space: nowrap; overflow: hidden;"><span style="white-space: nowrap; display: inline-flex; gap: 6px; align-items: center; padding: 4px 8px; border-radius: 4px;"><span style="color: #C2410C;">&#9741;</span>Omni-Channel (Available - Case)</span><span style="white-space: nowrap;">&#9889; Recent Items</span></div></div></div><div style="position: absolute; left: 420px; top: 14px; width: 260px; height: 364px; border-radius: 16px; background: #E3F4E5; border: 3px solid #2E7D32; padding: 14px 18px; display: flex; flex-direction: column; justify-content: center; gap: 6px; animation: pop .55s 30s both; justify-content: flex-start;"><b style="font-size: 16px; color: #0B2545;">Why stay Available in meetings?</b><span style="font-size: 14px; color: #0B2545; line-height: 1.5;">Customers don&rsquo;t pause for meetings. You can still acknowledge a new case and complete its milestone, then work it after the meeting.</span></div></div>
+<div class="tc2">
+<div class="eb" style="color: #1466F0;">Available - Case &middot; 2 of 2</div>
+<div class="tt" style="font-size: 26px;">Cases keep coming</div>
+<div class="bl" style="animation: fromR .6s 27s both;"><span class="bn" style="background: #DCE7F7; color: #1466F0;">1</span><span class="bt" style="font-size: 18px;">New cases land in your Inbox.</span></div>
+<div class="bl" style="animation: fromR .6s 30s both;"><span class="bn" style="background: #E5F4DE; color: #2F7A22;">2</span><span class="bt" style="font-size: 18px;">In a meeting? Still acknowledge them.</span></div>
+<div class="call" style="background: #0B2545; animation: pop .5s 38s both;"><span class="lab" style="color: #FFFFFF; opacity: .8;">Remember</span><span style="font-size: 18px; font-weight: 900; line-height: 1.35;">Available is where you should be most of your shift.</span></div>
+</div>
+</div>
+</div>
+</div>
+</template>
+
+<!-- ============ SCENE 3 · ESCALATE ============ -->
+<template id="scene-3">
+<div style="position: absolute; left: 0; top: 72px; width: 1280px; height: 648px;">
+<div class="sh" style="animation: up .6s .2s both;"><div class="h2">Part 3: Busy</div><div class="h2s">When you can&rsquo;t take new cases for a while.</div></div>
+<div class="sc" style="left: 40px; width: 592px; background: #FCE3CC; color: #C2410C; animation: up .6s 1.4s both, litRing 22s 4s both;"><div class="sr"><span class="sn" style="background: #C2410C;">1</span><span class="tg" style="background: #C2410C;">Calls, shift, Buddy</span></div><div class="st">When</div><svg class="mk" width="28" height="28" style="animation: pop .5s 25.4s both;"><use href="#dc-check"></use></svg></div>
+<div class="sc" style="left: 648px; width: 592px; background: #FCE3CC; color: #C2410C; animation: up .6s 1.6s both, litRing 22s 26s both;"><div class="sr"><span class="sn" style="background: #C2410C;">2</span><span class="tg" style="background: #C2410C;">Refresher</span></div><div class="st">Email shift</div><svg class="mk" width="28" height="28" style="animation: pop .5s 47.4s both;"><use href="#dc-check"></use></svg></div>
+<div class="panel" style="animation: up .7s 2.2s both;">
+<div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; color: #8A99AD; animation: fadeOut .5s 3.8s forwards;">Now, Busy.</div>
+<div class="win" style="animation: win 22s 4s both;">
+<div class="shot" style="background: #FCE3CC; display: block;"><div style="position: absolute; left: 20px; top: 14px; width: 660px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;"><div style="height: 250px; padding: 14px; border-radius: 16px; background: #FCE3CC; border: 2px solid #C2410C; display: flex; flex-direction: column; gap: 8px; animation: pop .5s 5s both;"><svg width="30" height="30" style="color: #C2410C;"><use href="#dc-phone"></use></svg><b style="font-size: 15px; color: #0B2545;">An active bridge call</b><span style="font-size: 13px; color: #0B2545; line-height: 1.45;">Post it in Customer Support Internal, for example &ldquo;TMO call&rdquo;. Post &ldquo;Back&rdquo; and go Available after.</span></div><div style="height: 250px; padding: 14px; border-radius: 16px; background: #DCE7F7; border: 2px solid #1466F0; display: flex; flex-direction: column; gap: 8px; animation: pop .5s 7.5s both;"><svg width="30" height="30" style="color: #1466F0;"><use href="#dc-mail"></use></svg><b style="font-size: 15px; color: #0B2545;">Email shift and the report</b><span style="font-size: 13px; color: #0B2545; line-height: 1.45;">While you work the email shift and the Cases Requiring Response report.</span></div><div style="height: 250px; padding: 14px; border-radius: 16px; background: #E8EAFD; border: 2px solid #5867E8; display: flex; flex-direction: column; gap: 8px; animation: pop .5s 10s both;"><svg width="30" height="30" style="color: #5867E8;"><use href="#dc-agent"></use></svg><b style="font-size: 15px; color: #0B2545;">Covering as Buddy</b><span style="font-size: 13px; color: #0B2545; line-height: 1.45;">When you step in to cover a teammate&rsquo;s shift duties.</span></div></div><div style="position: absolute; left: 20px; top: 280px; width: 660px; height: 98px; border-radius: 20px; background: #C2410C; color: #FFFFFF; display: flex; align-items: center; gap: 18px; padding: 0 30px; animation: up .7s 13s both;"><span style="font-size: 15.5px; font-weight: 900; line-height: 1.45;">Done? Switch back to Available - Case right away.</span></div></div>
+<div class="tc2">
+<div class="eb" style="color: #C2410C;">Busy &middot; 1 of 2</div>
+<div class="tt" style="font-size: 26px;">When to go Busy</div>
+<div class="bl" style="animation: fromR .6s 5s both;"><span class="bn" style="background: #FCE3CC; color: #C2410C;">1</span><span class="bt" style="font-size: 18px;">An active bridge call.</span></div>
+<div class="bl" style="animation: fromR .6s 7.5s both;"><span class="bn" style="background: #DCE7F7; color: #1466F0;">2</span><span class="bt" style="font-size: 18px;">The email shift and the report.</span></div>
+<div class="bl" style="animation: fromR .6s 10s both;"><span class="bn" style="background: #E8EAFD; color: #5867E8;">3</span><span class="bt" style="font-size: 18px;">Covering someone as Buddy.</span></div>
+</div>
+</div>
+<div class="win" style="animation: win 22s 26s both;">
+<div class="shot" style="background: #DCE7F7; display: block;"><div style="position: absolute; left: 20px; top: 14px; width: 660px; display: flex; flex-direction: column; gap: 8px;"><div class="row" style="height: 66px; font-size: 14.5px; animation: up .45s 27s both;"><span class="sn" style="background: #1466F0;">1</span><span>Watch the <b>Support inbox</b> and incoming customer notes.</span></div><div class="row" style="height: 66px; font-size: 14.5px; animation: up .45s 29s both;"><span class="sn" style="background: #C2410C;">2</span><span>Work the <b>Cases Requiring Response</b> report: customers waiting on us.</span></div><div class="row" style="height: 66px; font-size: 14.5px; animation: up .45s 31s both;"><span class="sn" style="background: #5867E8;">3</span><span>Update <b>whoever holds the case</b>, and post Express and Critical updates.</span></div><div class="row" style="height: 66px; font-size: 14.5px; animation: up .45s 33s both;"><span class="sn" style="background: #2F7A22;">4</span><span>Answer <b>phone calls</b> and <b>@support</b> messages in Teams.</span></div></div><div style="position: absolute; left: 20px; top: 312px; width: 660px; height: 66px; border-radius: 16px; background: #EEF1F5; border: 3px solid #5B6474; padding: 14px 18px; display: flex; flex-direction: column; justify-content: center; gap: 6px; animation: pop .55s 36s both;"><span style="font-size: 14px; color: #0B2545;"><b>Buddy:</b> steps in only when the person on shift is on a customer call or on PTO.</span></div></div>
+<div class="tc2">
+<div class="eb" style="color: #1466F0;">Busy &middot; 2 of 2</div>
+<div class="tt" style="font-size: 26px;">Refresher: the email shift</div>
+<div class="bl" style="animation: fromR .6s 27s both;"><span class="bn" style="background: #DCE7F7; color: #1466F0;">1</span><span class="bt" style="font-size: 18px;">The inbox and customer notes.</span></div>
+<div class="bl" style="animation: fromR .6s 29s both;"><span class="bn" style="background: #FCE3CC; color: #C2410C;">2</span><span class="bt" style="font-size: 18px;">The Cases Requiring Response report.</span></div>
+<div class="bl" style="animation: fromR .6s 31s both;"><span class="bn" style="background: #E5F4DE; color: #2F7A22;">3</span><span class="bt" style="font-size: 18px;">Updates, calls and @support.</span></div>
+<div class="call" style="background: #0B2545; animation: pop .5s 38s both;"><span class="lab" style="color: #FFFFFF; opacity: .8;">Watch</span><span style="font-size: 18px; font-weight: 900; line-height: 1.35;">Full details: #29 The Email Shift.</span></div>
+</div>
+</div>
+</div>
+</div>
+</template>
+
+<!-- ============ SCENE 4 · PROTECT CASES ============ -->
+<template id="scene-4">
+<div style="position: absolute; left: 0; top: 72px; width: 1280px; height: 648px;">
+<div class="sh" style="animation: up .6s .2s both;"><div class="h2">Part 4: On Break and Offline</div><div class="h2s">Breaks, and the end of your day.</div></div>
+<div class="sc" style="left: 40px; width: 592px; background: #FCE3CC; color: #C2410C; animation: up .6s 1.4s both, litRing 22s 4s both;"><div class="sr"><span class="sn" style="background: #C2410C;">1</span><span class="tg" style="background: #C2410C;">Lunch + breaks</span></div><div class="st">On Break</div><svg class="mk" width="28" height="28" style="animation: pop .5s 25.4s both;"><use href="#dc-check"></use></svg></div>
+<div class="sc" style="left: 648px; width: 592px; background: #EEF1F5; color: #5B6474; animation: up .6s 1.6s both, litRing 22s 26s both;"><div class="sr"><span class="sn" style="background: #5B6474;">2</span><span class="tg" style="background: #5B6474;">End of shift</span></div><div class="st">Offline</div><svg class="mk" width="28" height="28" style="animation: pop .5s 47.4s both;"><use href="#dc-check"></use></svg></div>
+<div class="panel" style="animation: up .7s 2.2s both;">
+<div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; color: #8A99AD; animation: fadeOut .5s 3.8s forwards;">Two more.</div>
+<div class="win" style="animation: win 22s 4s both;">
+<div class="shot" style="background: #FCE3CC; display: block;"><div class="wc" style="left: 20px; top: 14px; width: 320px; height: 364px; background: #FFFFFF; overflow: hidden; animation: zoomIn .6s 4.5s both;"><div style="position: relative; height: 100%; background: #FFF;"><div style="position: absolute; left: 14px; top: 12px; width: 330px; height: 300px; border: 1px solid #DCE1E8; border-radius: 6px; background: #FFF; animation: up .5s 4.5s both;"><div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 2px solid #5867E8; font-size: 13px; color: #0B2545;"><span style="color: #C2410C;">&#9741;</span>Omni-Channel<span style="margin-left: auto;">&#9881;</span></div><div style="margin: 10px; padding: 10px; border: 1px solid #DCE1E8; border-radius: 6px; display: flex; align-items: center; gap: 10px;"><b style="font-size: 14px; color: #0B2545;">On Break</b><span style="margin-left: auto; padding: 3px 8px; border: 1px solid #8A99AD; border-radius: 4px; display: inline-flex; gap: 6px; align-items: center; background: #FFF;"><span style="width: 12px; height: 12px; border-radius: 6px; background: #E8892B; border: 1.5px solid #5B6474; display: inline-block; flex-shrink: 0;"></span> &#9662;</span></div><div style="padding: 6px 12px; font-size: 13px; font-weight: 700; color: #0B2545; border-bottom: 2px solid #1466F0; display: inline-block; margin-left: 10px;">Inbox (0)</div></div><div style="position: absolute; left: 0; right: 0; bottom: 0; height: 40px; border-top: 1px solid #DCE1E8; background: #F7F8FA; display: flex; align-items: center; gap: 14px; padding: 0 10px; font-size: 12px; color: #0B2545; white-space: nowrap; overflow: hidden;"><span style="white-space: nowrap; display: inline-flex; gap: 6px; align-items: center; padding: 4px 8px; border-radius: 4px;"><span style="color: #C2410C;">&#9741;</span>Omni-Channel (On Break)</span><span style="white-space: nowrap;">&#9889; Recent Items</span></div></div></div><div style="position: absolute; left: 360px; top: 14px; width: 320px; height: 364px; border-radius: 16px; background: #FCE3CC; border: 3px solid #C2410C; padding: 14px 18px; display: flex; flex-direction: column; justify-content: center; gap: 6px; animation: pop .55s 7s both; justify-content: flex-start;"><b style="font-size: 16px; color: #0B2545;">On Break</b><span style="font-size: 14px; color: #0B2545; line-height: 1.5;">For your <b>60-minute lunch</b>, and your two <b>15-minute breaks</b>.</span><span style="font-size: 14px; color: #0B2545; line-height: 1.5; margin-top: 6px;">At lunch, also post &ldquo;Lunch&rdquo; in Customer Support Internal and set Teams to Away.</span><span style="font-size: 14px; color: #0B2545; line-height: 1.5; margin-top: 6px;">Back at your desk? Switch to <b>Available - Case</b> right away.</span></div></div>
+<div class="tc2">
+<div class="eb" style="color: #C2410C;">Breaks and end of day &middot; 1 of 2</div>
+<div class="tt" style="font-size: 26px;">On Break</div>
+<div class="bl" style="animation: fromR .6s 7s both;"><span class="bn" style="background: #FCE3CC; color: #C2410C;">1</span><span class="bt" style="font-size: 18px;">Lunch, and your two 15-minute breaks.</span></div>
+<div class="bl" style="animation: fromR .6s 10s both;"><span class="bn" style="background: #E5F4DE; color: #2F7A22;">2</span><span class="bt" style="font-size: 18px;">Back? Available - Case again.</span></div>
+</div>
+</div>
+<div class="win" style="animation: win 22s 26s both;">
+<div class="shot" style="background: #EEF1F5; display: block;"><div class="wc" style="left: 20px; top: 14px; width: 320px; height: 364px; background: #FFFFFF; overflow: hidden; animation: zoomIn .6s 26.5s both;"><div style="position: relative; height: 100%; background: #FFF;"><div style="position: absolute; left: 14px; top: 12px; width: 330px; height: 300px; border: 1px solid #DCE1E8; border-radius: 6px; background: #FFF; animation: up .5s 26.5s both;"><div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 2px solid #5867E8; font-size: 13px; color: #0B2545;"><span style="color: #C2410C;">&#9741;</span>Omni-Channel<span style="margin-left: auto;">&#9881;</span></div><div style="margin: 10px; padding: 10px; border: 1px solid #DCE1E8; border-radius: 6px; display: flex; align-items: center; gap: 10px;"><b style="font-size: 14px; color: #0B2545;">Offline</b><span style="margin-left: auto; padding: 3px 8px; border: 1px solid #8A99AD; border-radius: 4px; display: inline-flex; gap: 6px; align-items: center; background: #FFF;"><span style="width: 12px; height: 12px; border-radius: 6px; background: #FFFFFF; border: 1.5px solid #5B6474; display: inline-block; flex-shrink: 0;"></span> &#9662;</span></div><div style="padding: 6px 12px; font-size: 13px; font-weight: 700; color: #0B2545; border-bottom: 2px solid #1466F0; display: inline-block; margin-left: 10px;">Inbox (0)</div></div><div style="position: absolute; left: 0; right: 0; bottom: 0; height: 40px; border-top: 1px solid #DCE1E8; background: #F7F8FA; display: flex; align-items: center; gap: 14px; padding: 0 10px; font-size: 12px; color: #0B2545; white-space: nowrap; overflow: hidden;"><span style="white-space: nowrap; display: inline-flex; gap: 6px; align-items: center; padding: 4px 8px; border-radius: 4px; background: #FFF4D6; box-shadow: 0 0 0 3px #F6A600; font-weight: 700; animation: pop .45s 29s both;"><span style="color: #C2410C;">&#9741;</span>Omni-Channel (Offline)</span><span style="white-space: nowrap;">&#9889; Recent Items</span></div></div></div><div style="position: absolute; left: 360px; top: 14px; width: 320px; height: 364px; border-radius: 16px; background: #EEF1F5; border: 3px solid #5B6474; padding: 14px 18px; display: flex; flex-direction: column; justify-content: center; gap: 6px; animation: pop .55s 29s both; justify-content: flex-start;"><b style="font-size: 16px; color: #0B2545;">Offline</b><span style="font-size: 14px; color: #0B2545; line-height: 1.5;">End of your shift. You&rsquo;re done for the day.</span><span style="font-size: 14px; color: #0B2545; line-height: 1.5; margin-top: 6px;">Before you go: enter any outstanding time in the cases you&rsquo;ve worked. Meetings or trainings go in My Day.</span></div></div>
+<div class="tc2">
+<div class="eb" style="color: #5B6474;">Breaks and end of day &middot; 2 of 2</div>
+<div class="tt" style="font-size: 26px;">Offline</div>
+<div class="bl" style="animation: fromR .6s 29s both;"><span class="bn" style="background: #DCE7F7; color: #1466F0;">1</span><span class="bt" style="font-size: 18px;">End of shift only.</span></div>
+<div class="bl" style="animation: fromR .6s 32s both;"><span class="bn" style="background: #E5F4DE; color: #2F7A22;">2</span><span class="bt" style="font-size: 18px;">Make sure any outstanding time has been entered in cases you&rsquo;ve worked. If related to meetings or trainings, then use My Day.</span></div>
+</div>
+</div>
+</div>
+</div>
+</template>
+
+<!-- ============ SCENE 5 · ANY TIME ============ -->
+<template id="scene-5">
+<div style="position: absolute; left: 0; top: 72px; width: 1280px; height: 648px;">
+<div class="sh" style="animation: up .6s .2s both;"><div class="h2">Part 5: Why it matters</div><div class="h2s">Your KPIs, and your teammates.</div></div>
+<div class="sc" style="left: 40px; width: 592px; background: #FFF1F0; color: #B42318; animation: up .6s 1.4s both, litRing 22s 4s both;"><div class="sr"><span class="sn" style="background: #B42318;">1</span><span class="tg" style="background: #B42318;">Examples</span></div><div class="st">What goes wrong</div><svg class="mk" width="28" height="28" style="animation: pop .5s 25.4s both;"><use href="#dc-check"></use></svg></div>
+<div class="sc" style="left: 648px; width: 592px; background: #E3F4E5; color: #2E7D32; animation: up .6s 1.6s both, litRing 22s 26s both;"><div class="sr"><span class="sn" style="background: #2E7D32;">2</span><span class="tg" style="background: #2E7D32;">KPIs + team</span></div><div class="st">What you gain</div><svg class="mk" width="28" height="28" style="animation: pop .5s 47.4s both;"><use href="#dc-check"></use></svg></div>
+<div class="panel" style="animation: up .7s 2.2s both;">
+<div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; color: #8A99AD; animation: fadeOut .5s 3.8s forwards;">Does it really matter?</div>
+<div class="win" style="animation: win 22s 4s both;">
+<div class="shot" style="background: #FFF1F0; display: block;"><div style="position: absolute; left: 20px; top: 14px; width: 320px; height: 364px; border-radius: 16px; background: #FCE3CC; border: 2px solid #C2410C; padding: 14px; display: flex; flex-direction: column; gap: 10px; animation: pop .5s 5s both;"><b style="font-size: 16px; color: #0B2545;">Stuck on Busy</b><span style="font-size: 13.5px; color: #0B2545; line-height: 1.5;">Your call ended at 10:00, but you forgot to switch back. At noon you&rsquo;re still Busy. No new cases reached you for two hours.</span><div style="margin-top: auto; padding: 10px 12px; border-radius: 10px; background: #FFF; font-size: 13px; color: #B42318; font-weight: 700; line-height: 1.45; animation: up .45s 8s both;">Your case pace drops, and your teammates took your share of the cases.</div></div><div style="position: absolute; left: 360px; top: 14px; width: 320px; height: 364px; border-radius: 16px; background: #FFF1F0; border: 2px solid #B42318; padding: 14px; display: flex; flex-direction: column; gap: 10px; animation: pop .5s 11s both;"><b style="font-size: 16px; color: #0B2545;">Available, but away</b><span style="font-size: 13.5px; color: #0B2545; line-height: 1.5;">You stepped away without going On Break. A Critical case lands in your Inbox and waits.</span><div style="margin-top: auto; padding: 10px 12px; border-radius: 10px; background: #FFF; font-size: 13px; color: #B42318; font-weight: 700; line-height: 1.45; animation: up .45s 14s both;">Critical needs a response in 30 minutes. Missed TTS for you, and a waiting customer.</div></div></div>
+<div class="tc2">
+<div class="eb" style="color: #B42318;">Why it matters &middot; 1 of 2</div>
+<div class="tt" style="font-size: 26px;">Two things that go wrong</div>
+<div class="bl" style="animation: fromR .6s 5s both;"><span class="bn" style="background: #FCE3CC; color: #C2410C;">1</span><span class="bt" style="font-size: 18px;">The wrong status hides you from new cases.</span></div>
+<div class="bl" style="animation: fromR .6s 11s both;"><span class="bn" style="background: #FFF1F0; color: #B42318;">2</span><span class="bt" style="font-size: 18px;">Available while away: cases wait.</span></div>
+</div>
+</div>
+<div class="win" style="animation: win 22s 26s both;">
+<div class="shot" style="background: #E3F4E5; display: block;"><div style="position: absolute; left: 20px; top: 14px; width: 660px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;"><div style="height: 230px; padding: 14px; border-radius: 16px; background: #FFF; border: 2px solid #2E7D32; display: flex; flex-direction: column; gap: 8px; animation: pop .5s 27s both;"><span class="eb" style="color: #2E7D32;">Case pace</span><b style="font-size: 16px; color: #0B2545; line-height: 1.3;">200&ndash;250 cases a month</b><span style="font-size: 13px; color: #3B4F6B; line-height: 1.45;">Only Available agents receive cases.</span></div><div style="height: 230px; padding: 14px; border-radius: 16px; background: #FFF; border: 2px solid #2E7D32; display: flex; flex-direction: column; gap: 8px; animation: pop .5s 29s both;"><span class="eb" style="color: #2E7D32;">Time to Start</span><b style="font-size: 16px; color: #0B2545; line-height: 1.3;">90% Standard, 100% Express/Critical</b><span style="font-size: 13px; color: #3B4F6B; line-height: 1.45;">Cases need someone ready to respond.</span></div><div style="height: 230px; padding: 14px; border-radius: 16px; background: #FFF; border: 2px solid #2E7D32; display: flex; flex-direction: column; gap: 8px; animation: pop .5s 31s both;"><span class="eb" style="color: #2E7D32;">The team</span><b style="font-size: 16px; color: #0B2545; line-height: 1.3;">A fair share for everyone</b><span style="font-size: 13px; color: #3B4F6B; line-height: 1.45;">If you&rsquo;re hidden, your teammates carry the load.</span></div></div><div style="position: absolute; left: 20px; top: 262px; width: 660px; height: 116px; border-radius: 20px; background: #0B2545; color: #FFFFFF; display: flex; align-items: center; gap: 18px; padding: 0 30px; animation: up .7s 35s both;"><svg width="36" height="36" style="flex-shrink: 0; color: #FFD27A;"><use href="#dc-check"></use></svg><span style="font-size: 16px; font-weight: 900; line-height: 1.45;">Stay Available whenever you can take cases. Match your status to what you&rsquo;re doing, and switch back as soon as you&rsquo;re done.</span></div></div>
+<div class="tc2">
+<div class="eb" style="color: #2E7D32;">Why it matters &middot; 2 of 2</div>
+<div class="tt" style="font-size: 26px;">Your metrics, and your team</div>
+<div class="bl" style="animation: fromR .6s 27s both;"><span class="bn" style="background: #E5F4DE; color: #2F7A22;">1</span><span class="bt" style="font-size: 18px;">More cases: a healthy case pace.</span></div>
+<div class="bl" style="animation: fromR .6s 29s both;"><span class="bn" style="background: #DCE7F7; color: #1466F0;">2</span><span class="bt" style="font-size: 18px;">Fast responses: a strong TTS.</span></div>
+<div class="bl" style="animation: fromR .6s 31s both;"><span class="bn" style="background: #E8EAFD; color: #5867E8;">3</span><span class="bt" style="font-size: 18px;">A balanced load for the team.</span></div>
+</div>
+</div>
+</div>
+</div>
+</template>
+
+<!-- ============ SCENE 6 · FOLLOW UP ============ -->
+<template id="scene-6">
+<div style="position: absolute; left: 0; top: 72px; width: 1280px; height: 648px;">
+<div class="sh" style="animation: up .6s .2s both;"><div class="h2">Part 6: During on-call</div><div class="h2s">A different rhythm after hours.</div></div>
+<div class="sc" style="left: 40px; width: 1200px; background: #E8EAFD; color: #5867E8; animation: up .6s 1.4s both, litRing 22s 4s both;"><div class="sr"><span class="sn" style="background: #5867E8;">1</span><span class="tg" style="background: #5867E8;">Just the cases</span></div><div class="st">On-call</div><svg class="mk" width="28" height="28" style="animation: pop .5s 25.4s both;"><use href="#dc-check"></use></svg></div>
+<div class="panel" style="animation: up .7s 2.2s both;">
+<div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; color: #8A99AD; animation: fadeOut .5s 3.8s forwards;">One exception.</div>
+<div class="win" style="animation: win 22s 4s both;">
+<div class="shot" style="background: #E8EAFD; display: block;"><div style="position: absolute; left: 20px; top: 14px; width: 660px; height: 160px; border-radius: 16px; background: #E8EAFD; border: 3px solid #5867E8; padding: 14px 18px; display: flex; flex-direction: column; justify-content: center; gap: 6px; animation: pop .55s 5s both;"><b style="font-size: 17px; color: #0B2545;">On-call: no status to worry about</b><span style="font-size: 14.5px; color: #0B2545; line-height: 1.5;">After hours, you don&rsquo;t need to set a specific Omni-Channel status. PagerDuty alerts you, and you focus on working the cases that arrive.</span></div><div style="position: absolute; left: 20px; top: 196px; width: 660px; display: flex; flex-direction: column; gap: 8px;"><div class="row" style="height: 80px; font-size: 14.5px; animation: up .45s 8s both;"><span class="sn" style="background: #5867E8;">1</span><span>Acknowledge the PagerDuty alert.</span></div><div class="row" style="height: 80px; font-size: 14.5px; animation: up .45s 10s both;"><span class="sn" style="background: #1466F0;">2</span><span>Work the case: milestone, document, assign, follow up.</span></div></div></div>
+<div class="tc2">
+<div class="eb" style="color: #5867E8;">On-call &middot; 1 of 1</div>
+<div class="tt" style="font-size: 26px;">After hours, just the cases</div>
+<div class="bl" style="animation: fromR .6s 5s both;"><span class="bn" style="background: #E8EAFD; color: #5867E8;">1</span><span class="bt" style="font-size: 18px;">No specific status needed.</span></div>
+<div class="bl" style="animation: fromR .6s 8s both;"><span class="bn" style="background: #DCE7F7; color: #1466F0;">2</span><span class="bt" style="font-size: 18px;">Focus on the cases that arrive.</span></div>
+<div class="call" style="background: #0B2545; animation: pop .5s 14s both;"><span class="lab" style="color: #FFFFFF; opacity: .8;">Watch</span><span style="font-size: 18px; font-weight: 900; line-height: 1.35;">Full details: #34 On-Call Procedure.</span></div>
+</div>
+</div>
+</div>
+</div>
+</template>
+
+<!-- ============ SCENE 7 · PRACTICE ============ -->
+<template id="scene-7">
+<div style="position: absolute; left: 0; top: 72px; width: 1280px; height: 648px;">
+<div class="sh" style="animation: up .6s .2s both;"><div class="h2">Part 7: Practice. What would you do?</div><div class="h2s">Think of your answer before it appears.</div></div>
+<div style="position: absolute; left: 160px; top: 80px; width: 960px; height: 520px; animation: win 10s 4s both;"><div class="wc" style="left: 0; top: 0; width: 960px; height: 190px; padding: 26px 32px; display: flex; flex-direction: column; gap: 12px;"><span class="lab">Question 1</span><span class="disp" style="font-size: 26px; font-weight: 600; color: #0B2545; line-height: 1.35;">You start your shift. Which status?</span></div><div style="position: absolute; left: 0; top: 220px; width: 960px; min-height: 120px; border-radius: 18px; background: #E3F4E5; border: 3px solid #2E7D32; padding: 22px 28px; display: flex; align-items: center; gap: 18px; animation: pop .5s 9s both;"><svg width="40" height="40" style="flex-shrink: 0;"><use href="#dc-check"></use></svg><span style="font-size: 23px; font-weight: 900; color: #0B2545; line-height: 1.4;">Available - Case. New cases can reach you right away.</span></div></div>
+<div style="position: absolute; left: 160px; top: 80px; width: 960px; height: 520px; animation: win 10s 14s both;"><div class="wc" style="left: 0; top: 0; width: 960px; height: 190px; padding: 26px 32px; display: flex; flex-direction: column; gap: 12px;"><span class="lab">Question 2</span><span class="disp" style="font-size: 26px; font-weight: 600; color: #0B2545; line-height: 1.35;">There&rsquo;s a Team meeting in 5 minutes.</span></div><div style="position: absolute; left: 0; top: 220px; width: 960px; min-height: 120px; border-radius: 18px; background: #E3F4E5; border: 3px solid #2E7D32; padding: 22px 28px; display: flex; align-items: center; gap: 18px; animation: pop .5s 19s both;"><svg width="40" height="40" style="flex-shrink: 0;"><use href="#dc-check"></use></svg><span style="font-size: 23px; font-weight: 900; color: #0B2545; line-height: 1.4;">Stay Available - Case. The same goes for company Town Halls.</span></div></div>
+<div style="position: absolute; left: 160px; top: 80px; width: 960px; height: 520px; animation: win 10s 24s both;"><div class="wc" style="left: 0; top: 0; width: 960px; height: 190px; padding: 26px 32px; display: flex; flex-direction: column; gap: 12px;"><span class="lab">Question 3</span><span class="disp" style="font-size: 26px; font-weight: 600; color: #0B2545; line-height: 1.35;">You join a bridge call with a customer.</span></div><div style="position: absolute; left: 0; top: 220px; width: 960px; min-height: 120px; border-radius: 18px; background: #FCE3CC; border: 3px solid #C2410C; padding: 22px 28px; display: flex; align-items: center; gap: 18px; animation: pop .5s 29s both;"><svg width="40" height="40" style="flex-shrink: 0;"><use href="#dc-check"></use></svg><span style="font-size: 23px; font-weight: 900; color: #0B2545; line-height: 1.4;">Go Busy, and post it in Customer Support Internal. Post &ldquo;Back&rdquo; and go Available after.</span></div></div>
+<div style="position: absolute; left: 160px; top: 80px; width: 960px; height: 520px; animation: win 10s 34s both;"><div class="wc" style="left: 0; top: 0; width: 960px; height: 190px; padding: 26px 32px; display: flex; flex-direction: column; gap: 12px;"><span class="lab">Question 4</span><span class="disp" style="font-size: 26px; font-weight: 600; color: #0B2545; line-height: 1.35;">It&rsquo;s your turn on the email shift and the Cases Requiring Response report.</span></div><div style="position: absolute; left: 0; top: 220px; width: 960px; min-height: 120px; border-radius: 18px; background: #FCE3CC; border: 3px solid #C2410C; padding: 22px 28px; display: flex; align-items: center; gap: 18px; animation: pop .5s 39s both;"><svg width="40" height="40" style="flex-shrink: 0;"><use href="#dc-check"></use></svg><span style="font-size: 23px; font-weight: 900; color: #0B2545; line-height: 1.4;">Busy, while you work them. Then back to Available - Case.</span></div></div>
+<div style="position: absolute; left: 160px; top: 80px; width: 960px; height: 520px; animation: win 10s 44s both;"><div class="wc" style="left: 0; top: 0; width: 960px; height: 190px; padding: 26px 32px; display: flex; flex-direction: column; gap: 12px;"><span class="lab">Question 5</span><span class="disp" style="font-size: 26px; font-weight: 600; color: #0B2545; line-height: 1.35;">It&rsquo;s time for your lunch.</span></div><div style="position: absolute; left: 0; top: 220px; width: 960px; min-height: 120px; border-radius: 18px; background: #FCE3CC; border: 3px solid #C2410C; padding: 22px 28px; display: flex; align-items: center; gap: 18px; animation: pop .5s 49s both;"><svg width="40" height="40" style="flex-shrink: 0;"><use href="#dc-check"></use></svg><span style="font-size: 23px; font-weight: 900; color: #0B2545; line-height: 1.4;">On Break. Post &ldquo;Lunch&rdquo; in Customer Support Internal, and go Available - Case when you&rsquo;re back.</span></div></div>
+<div style="position: absolute; left: 160px; top: 80px; width: 960px; height: 520px; animation: win 10s 54s both;"><div class="wc" style="left: 0; top: 0; width: 960px; height: 190px; padding: 26px 32px; display: flex; flex-direction: column; gap: 12px;"><span class="lab">Question 6</span><span class="disp" style="font-size: 26px; font-weight: 600; color: #0B2545; line-height: 1.35;">You&rsquo;re on call tonight. Which Omni-Channel status?</span></div><div style="position: absolute; left: 0; top: 220px; width: 960px; min-height: 120px; border-radius: 18px; background: #E8EAFD; border: 3px solid #5867E8; padding: 22px 28px; display: flex; align-items: center; gap: 18px; animation: pop .5s 59s both;"><svg width="40" height="40" style="flex-shrink: 0;"><use href="#dc-check"></use></svg><span style="font-size: 23px; font-weight: 900; color: #0B2545; line-height: 1.4;">None in particular. Just focus on working the cases that arrive.</span></div></div>
+<div style="position: absolute; left: 40px; top: 66px; width: 1200px; height: 566px; border-radius: 22px; background: #E3F4E5; padding: 22px 26px; display: flex; flex-direction: column; gap: 10px; animation: pop .6s 66s both;"><span class="disp" style="font-size: 26px; font-weight: 700; color: #0B2545; margin-bottom: 4px;">Recap: your Omni-Channel status</span><div style="display: flex; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 14px; background: #E3F4E5; border: 2px solid #2E7D32; animation: fromL .5s 67.5s both;"><span style="width: 18px; height: 18px; border-radius: 9px; background: #2E7D32; border: 1.5px solid #5B6474; display: inline-block; flex-shrink: 0;"></span><b style="width: 140px; font-size: 15px; color: #0B2545;">Available - Case</b><span style="font-size: 13.5px; color: #0B2545; line-height: 1.4;">Your default: from the start of shift, in Team meetings and Town Halls</span></div><div style="display: flex; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 14px; background: #FCE3CC; border: 2px solid #C2410C; animation: fromL .5s 69.7s both;"><span style="width: 18px; height: 18px; border-radius: 9px; background: #E8892B; border: 1.5px solid #5B6474; display: inline-block; flex-shrink: 0;"></span><b style="width: 140px; font-size: 15px; color: #0B2545;">Busy</b><span style="font-size: 13.5px; color: #0B2545; line-height: 1.4;">Bridge calls (post in Customer Support Internal), the email shift and report, covering as Buddy</span></div><div style="display: flex; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 14px; background: #FCE3CC; border: 2px solid #C2410C; animation: fromL .5s 71.9s both;"><span style="width: 18px; height: 18px; border-radius: 9px; background: #E8892B; border: 1.5px solid #5B6474; display: inline-block; flex-shrink: 0;"></span><b style="width: 140px; font-size: 15px; color: #0B2545;">On Break</b><span style="font-size: 13.5px; color: #0B2545; line-height: 1.4;">Your 60-minute lunch and your two 15-minute breaks</span></div><div style="display: flex; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 14px; background: #EEF1F5; border: 2px solid #5B6474; animation: fromL .5s 74.1s both;"><span style="width: 18px; height: 18px; border-radius: 9px; background: #FFFFFF; border: 1.5px solid #5B6474; display: inline-block; flex-shrink: 0;"></span><b style="width: 140px; font-size: 15px; color: #0B2545;">Offline</b><span style="font-size: 13.5px; color: #0B2545; line-height: 1.4;">End of shift, done for the day</span></div><div style="display: flex; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 14px; background: #E8EAFD; border: 2px solid #5867E8; animation: fromL .5s 76.3s both;"><span style="width: 18px; height: 18px; border-radius: 9px; background: #FFFFFF; border: 1.5px solid #5B6474; display: inline-block; flex-shrink: 0;"></span><b style="width: 140px; font-size: 15px; color: #0B2545;">On-call</b><span style="font-size: 13.5px; color: #0B2545; line-height: 1.4;">No specific status: just work the cases that arrive</span></div><div style="margin-top: auto; padding: 14px 20px; border-radius: 14px; background: #0B2545; color: #FFFFFF; font-size: 20px; font-weight: 900; animation: pop .5s 80s both;">Switch back to Available as soon as you&rsquo;re done. If in doubt, ask: Support team, Tier II or Director of Customer Support.</div></div>
+</div>
+</template>
+
+<div id="sceneHost" style="position: absolute; inset: 0;"></div>
+
+<!-- ============ COVER ============ -->
+<div id="cover">
+<div style="position: absolute; inset: 0; background: #0B2545; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; text-align: center; color: #FFFFFF;">
+<div style="font-size: 16px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: #8FD16F;">MotionPoint Support &middot; New Agent Training</div>
+<h1 class="disp" style="margin: 0; font-size: 64px; line-height: 1.05; font-weight: 700;">Your Omni-Channel Status</h1>
+<p style="margin: 0; font-size: 22px; color: #C9D6E8; max-width: 800px;">When to be Available, Busy, On Break or Offline in Omni-Channel, why it matters for your KPIs and your team, and what to do on call. About 6 minutes, with background music.</p>
+<button type="button" id="coverPlay" style="margin-top: 14px; height: 72px; padding: 0 40px; border-radius: 36px; border: none; background: #1466F0; color: #FFFFFF; font-family: 'Lexend', sans-serif; font-size: 26px; font-weight: 600; display: flex; align-items: center; gap: 14px; cursor: pointer; box-shadow: 0 16px 40px rgba(20,102,240,.45);">
+<svg width="26" height="26" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="#FFFFFF"></path></svg>Play</button>
+</div>
+</div>
+
+</div>
+
+<!-- ===================== SUBTITLES ===================== -->
+<div style="height: 70px; flex-shrink: 0; background: #0B1626; display: flex; align-items: center; justify-content: center; padding: 0 48px; position: relative; overflow: hidden;">
+<div id="subs" style="display: contents;"></div>
+</div>
+
+<!-- ===================== CONTROLS ===================== -->
+<div style="height: 80px; flex-shrink: 0; background: #0E1B2E; display: flex; flex-direction: column;">
+<div style="height: 6px; background: #1D2E48;"><div id="prog" style="height: 6px; width: 0%; background: #5DB645;"></div></div>
+<div style="flex-grow: 1; display: flex; align-items: center; gap: 10px; padding: 0 20px;">
+<button type="button" class="ctl main" id="playBtn" aria-label="Play">
+<span id="icoPause" style="display: contents;" hidden><svg width="18" height="18" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1" fill="#FFFFFF"></rect><rect x="14" y="4.5" width="4" height="15" rx="1" fill="#FFFFFF"></rect></svg></span>
+<span id="icoPlay" style="display: contents;"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="#FFFFFF"></path></svg></span>
+<span id="playLabel">Play</span>
+</button>
+<button type="button" class="ctl" id="replayBtn" aria-label="Replay from start">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E6EEF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>
+</button>
+<button type="button" class="ctl" id="back10Btn" aria-label="Back 10 seconds" title="Back 10 seconds (Left arrow)">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E6EEF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17l-5-5 5-5"></path><path d="M18 17l-5-5 5-5"></path></svg>
+<span>10s</span>
+</button>
+<button type="button" class="ctl" id="fwd10Btn" aria-label="Forward 10 seconds" title="Forward 10 seconds (Right arrow)">
+<span>10s</span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E6EEF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 17l5-5-5-5"></path><path d="M6 17l5-5-5-5"></path></svg>
+</button>
+<button type="button" class="ctl" id="musicBtn" aria-label="Music on" aria-pressed="true">
+<span id="icoMusicOn" style="display: contents;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8FD16F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg></span>
+<span id="icoMusicOff" style="display: contents;" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A9B8CC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle><path d="M3 3l18 18"></path></svg></span>
+<span id="musicLabel" style="display:none">Music on</span>
+</button>
+<button type="button" class="ctl" id="subsBtn" aria-label="Hide captions" aria-pressed="true">
+<svg width="22" height="18" viewBox="0 0 26 20" fill="none" id="subsIcon" stroke="#8FD16F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="1.5" width="23" height="17" rx="3"></rect><path d="M11 8.2a3 3 0 1 0 0 3.6"></path><path d="M19 8.2a3 3 0 1 0 0 3.6"></path></svg>
+</button>
+<button type="button" class="ctl" id="prevBtn" aria-label="Previous scene">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E6EEF8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>
+</button>
+<button type="button" class="ctl" id="nextBtn" aria-label="Next scene">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E6EEF8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg>
+</button>
+<div style="width: 1px; height: 30px; background: #2A3E5C; margin: 0 4px;"></div>
+<div style="display: flex; gap: 4px; flex-grow: 1; overflow: hidden;">
+<span id="chapters" style="display: contents;"></span>
+</div>
+<div style="font-size: 14px; font-weight: 700; color: #A9B8CC; white-space: nowrap; font-variant-numeric: tabular-nums;" id="timeLabel">0:00</div>
+</div>
+</div>
+
+
+</div>
+</div>
+<script>
+const STEP_HTML = "<div style=\"height: 52px; padding: 0 18px 0 6px; border-radius: 26px; background: #0B2545; color: #FFFFFF; display: flex; align-items: center; gap: 10px; box-shadow: 0 6px 16px rgba(11,37,69,.22); animation: pop 0.78s ease both;\">\n<span class=\"disp\" style=\"width: 40px; height: 40px; border-radius: 20px; background: #5DB645; color: #0B2545; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700;\">{{st.n}}</span>\n<span style=\"font-size: 15px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase;\">Part {{st.n}} of 7</span>\n</div>";
+const SUB_OPEN = "<div style=\"position: absolute; left: 48px; right: 48px; top: 0; height: 70px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 22px; line-height: 1.3; font-weight: 700; color: #F4F7FB; animation: up 0.7s ease both;\">";
+function fit(){ const s = Math.min(window.innerWidth / 1280, window.innerHeight / 870); document.getElementById('fit').style.transform = 'scale(' + s + ')'; }
+window.addEventListener('resize', fit); fit();
+class Player {
+  constructor() {
+    this.state = { scene: 0, el: 0, playing: false, started: false, ended: false, music: true, subsOn: true };
+    this.ctx = null;
+  }
+  durs() { return [26000, 48000, 48000, 48000, 48000, 48000, 26000, 92000]; }
+  subLines() {
+    return [[[0, "Welcome! This video is all about your Omni-Channel status in Salesforce."], [4500, "Available - Case is your default. It's how new cases reach you."], [7000, "Busy is for bridge calls, the email shift, or covering as Buddy."], [9500, "On Break is for your lunch, and your two 15-minute breaks."], [12000, "And Offline is for the end of your shift."], [16000, "Use the Status cheat sheet button at the top of this page anytime."]],
+      [[0, "Part 1: find Omni-Channel, and how it works."], [5000, "In Salesforce, look at the bar at the bottom of the screen, and click Omni-Channel."], [9000, "Click the status dropdown, and pick your status."], [17000, "The bottom bar always shows your current status, like Omni-Channel, Offline."], [26000, "Here's how it works. New cases arrive in the queue."], [31000, "Omni-Channel routes them only to agents who are Available - Case."], [36000, "If you're Busy, On Break, or Offline, no new cases reach you."]],
+      [[0, "Part 2: Available - Case. Your default status."], [5000, "Set it right when your shift starts."], [7000, "Stay Available whenever you're not on the email shift, the Cases Requiring Response report, or a bridge call."], [11000, "During Team meetings and company Town Halls, stay Available too."], [26000, "New cases land in your Inbox."], [30000, "Customers don't pause for meetings. You can still acknowledge a new case and complete its milestone, then work it after the meeting."], [38000, "Available is where you should be most of your shift."]],
+      [[0, "Part 3: Busy."], [5000, "Go Busy during an active bridge call. Post it in the Customer Support Internal channel in Teams, like TMO call, and post Back when you finish."], [11000, "Go Busy while you work the email shift and the Cases Requiring Response report."], [14000, "And when you cover a teammate as Buddy."], [17000, "When you're done, switch back to Available - Case right away."], [26000, "A quick refresher on the email shift. You watch the Support inbox and incoming customer notes."], [31000, "You work the Cases Requiring Response report: customers who are waiting on us."], [34000, "You update whoever holds the case, post Express and Critical updates, and answer phone calls and at-support messages in Teams."], [40000, "The Buddy steps in only when the person on shift is on a customer call, or on PTO."]],
+      [[0, "Part 4: On Break and Offline."], [5000, "On Break is for your 60-minute lunch, and your two 15-minute breaks. At lunch, also post Lunch in Customer Support Internal, and set Teams to Away."], [13000, "Back at your desk? Switch to Available - Case right away."], [26000, "Offline is for the end of your shift, when you're done for the day."], [31000, "Before you go, make sure any outstanding time has been entered in the cases you've worked. If it's related to meetings or trainings, use My Day."]],
+      [[0, "Part 5: why it matters."], [5000, "Example one: your bridge call ended at 10, but you forgot to switch back from Busy. At noon, you're still Busy."], [9000, "For two hours, no new cases reached you. Your case pace drops, and your teammates took your share."], [11000, "Example two: you step away, but stay Available. A Critical case lands in your Inbox, and waits."], [16000, "Critical needs a response in 30 minutes. That's a missed Time to Start for you, and a customer left waiting."], [26000, "Using the right status helps your metrics. More cases means a healthy case pace, 200 to 250 a month."], [30000, "Fast responses mean a strong Time to Start."], [33000, "And the whole team gets a fair, balanced share of the work."], [37000, "So stay Available whenever you can take cases, and switch back as soon as you're done."]],
+      [[0, "Part 6: during on-call."], [5000, "After hours, you don't need to set a specific Omni-Channel status."], [9000, "PagerDuty alerts you. Acknowledge it, and focus on working the cases that arrive."], [14000, "For the full process, watch the On-Call Procedure training."]],
+      [[0, "Part 7: practice. What would you do?"], [4000, "You start your shift. Which status?"], [9000, "Available - Case."], [14000, "There's a Team meeting in five minutes."], [19000, "Stay Available. The same goes for company Town Halls."], [24000, "You join a bridge call with a customer."], [29000, "Go Busy, and post it in Customer Support Internal. Post Back, and go Available after."], [34000, "It's your turn on the email shift and the Cases Requiring Response report."], [39000, "Busy while you work them. Then back to Available."], [44000, "It's time for your lunch."], [49000, "On Break. Post Lunch in Customer Support Internal, and go Available when you're back."], [54000, "You're on call tonight. Which status?"], [59000, "None in particular. Just focus on working the cases that arrive."], [66000, "Quick recap."], [80000, "Switch back to Available as soon as you're done. If in doubt, ask the Support team, Tier II, or the Director of Customer Support. Thanks for watching!"]]];
+  }
+  labels() { return ["Intro", "How it works", "Available", "Busy", "Break + Offline", "Why it matters", "On-call", "Practice"]; }
+
+  /* ---------- original background jazz, synthesized live ---------- */
+  bars() {
+    // [bass walk (MIDI), chord voicing (MIDI)] — ii-V-I in F with turnarounds, 80 bpm swing
+    return [
+      [[43, 46, 50, 47], [58, 62, 65, 69]], // Gm9
+      [[48, 46, 43, 40], [58, 62, 64, 69]], // C13
+      [[41, 45, 48, 49], [57, 60, 64, 67]], // Fmaj9
+      [[50, 48, 45, 44], [54, 60, 64, 69]], // D9
+      [[43, 46, 50, 47], [58, 62, 65, 69]], // Gm9
+      [[48, 46, 43, 40], [58, 62, 64, 69]], // C13
+      [[45, 48, 52, 51], [60, 64, 67, 71]], // Am9
+      [[50, 48, 45, 44], [54, 60, 64, 69]]  // D9
+    ];
+  }
+  hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  initAudio() {
+    if (this.ctx) return true;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      const ctx = new AC();
+      const master = ctx.createGain();
+      master.gain.value = 0;
+      master.connect(ctx.destination);
+      const len = Math.floor(ctx.sampleRate * 1.0);
+      const noise = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = noise.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      this.ctx = ctx; this.master = master; this.noise = noise;
+      this.beat = 0; this.nextT = 0;
+      return true;
+    } catch (e) { return false; }
+  }
+  pianoNote(m, t, vel, dur) {
+    const c = this.ctx;
+    const f = this.hz(m);
+    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(2600, t); lp.frequency.exponentialRampToValueAtTime(900, t + dur);
+    const g = c.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vel, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(vel * 0.3, t + 0.4);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    lp.connect(g); g.connect(this.master);
+    [[1, 1], [2, 0.28], [3, 0.08]].forEach((h) => {
+      const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = f * h[0];
+      const hg = c.createGain(); hg.gain.value = h[1];
+      o.connect(hg); hg.connect(lp);
+      o.start(t); o.stop(t + dur + 0.05);
+    });
+  }
+  pianoChord(notes, t, vel, dur) {
+    notes.forEach((m, i) => this.pianoNote(m, t + i * 0.018, vel, dur));
+  }
+  tap(t, vol, dur, freq) {
+    const c = this.ctx;
+    const s = c.createBufferSource(); s.buffer = this.noise;
+    const f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = freq;
+    const g = c.createGain();
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(this.master);
+    s.start(t); s.stop(t + dur + 0.02);
+  }
+  scheduleBeat(i, t) {
+    const spb = 60 / 80;
+    const sw = spb * 2 / 3;
+    const barIx = Math.floor(i / 4) % 8;
+    const bar = this.bars()[barIx];
+    const b = i % 4;
+    this.tap(t, 0.014, 0.25, 7500);
+    if (b === 1 || b === 3) {
+      this.tap(t + sw, 0.01, 0.18, 7500);
+      this.tap(t, 0.012, 0.05, 9500);
+    }
+    if (b === 0) {
+      this.pianoNote(bar[0][0] + 12, t, 0.05, 2.4);
+      this.pianoChord(bar[1], t + 0.03, 0.028, 2.2);
+    }
+    const v = Math.floor(i / 4) % 2;
+    if (b === 2 && v === 0) this.pianoChord(bar[1], t + sw, 0.018, 1.2);
+    if (b === 1 && v === 1) this.pianoChord(bar[1], t + sw, 0.018, 1.2);
+  }
+  schedule() {
+    const c = this.ctx;
+    if (!c || c.state !== 'running' || !this.musicLive) return;
+    if (this.nextT < c.currentTime) this.nextT = c.currentTime + 0.05;
+    while (this.nextT < c.currentTime + 0.3) {
+      this.scheduleBeat(this.beat, this.nextT);
+      this.beat = (this.beat + 1) % 32;
+      this.nextT += 60 / 80;
+    }
+  }
+  musicStart() {
+    if (!this.state.music || !this.initAudio()) return;
+    const c = this.ctx;
+    try { c.resume(); } catch (e) {}
+    if (!this.musicLive) {
+      this.musicLive = true;
+      this.beat = 0;
+      this.nextT = c.currentTime + 0.1;
+      this.master.gain.cancelScheduledValues(c.currentTime);
+      this.master.gain.setValueAtTime(0.0001, c.currentTime);
+      this.master.gain.exponentialRampToValueAtTime(0.55, c.currentTime + 1.5);
+    }
+  }
+  musicStop(fade) {
+    if (!this.ctx) return;
+    const c = this.ctx;
+    this.musicLive = false;
+    const now = c.currentTime;
+    this.master.gain.cancelScheduledValues(now);
+    this.master.gain.setValueAtTime(Math.max(this.master.gain.value, 0.0001), now);
+    this.master.gain.exponentialRampToValueAtTime(0.0001, now + (fade || 0.3));
+  }
+  musicPause() { if (this.ctx) { try { this.ctx.suspend(); } catch (e) {} } }
+  musicResume() { if (this.ctx && this.state.music) { try { this.ctx.resume(); } catch (e) {} } }
+
+  componentDidMount() {
+    this.iv = setInterval(() => this.tick(), 200);
+    this.au = setInterval(() => this.schedule(), 60);
+  }
+  componentWillUnmount() {
+    clearInterval(this.iv); clearInterval(this.au); clearTimeout(this.to);
+    if (this.ctx) { try { this.ctx.close(); } catch (e) {} }
+  }
+  tick() {
+    const s = this.state;
+    if (!s.playing || s.scene < 0) return;
+    const d = this.durs();
+    const el = s.el + 200;
+    if (el >= d[s.scene]) {
+      if (s.scene < d.length - 1) this.setState({ scene: s.scene + 1, el: 0 });
+      else { this.setState({ el: d[s.scene], playing: false, ended: true }); this.musicStop(3); }
+    } else {
+      this.setState({ el: el });
+    }
+  }
+  go(i, off) {
+    off = off || 0;
+    clearTimeout(this.to);
+    this.musicStart();
+    this.musicResume();
+    this.setState({ scene: -1, el: 0 });
+    this.to = setTimeout(() => {
+      this.setState({ scene: i, el: off, started: true, playing: true, ended: false });
+      if (off) setTimeout(() => this.sync(off), 60);
+    }, 40);
+  }
+  sync(off) {
+    try {
+      const st = document.querySelector('.stage');
+      if (!st || !st.getAnimations) return;
+      st.getAnimations({ subtree: true }).forEach((a) => { try { a.currentTime = off; } catch (e) {} });
+    } catch (e) {}
+  }
+  jump(delta) {
+    const d = this.durs();
+    const s = this.state;
+    const cur = s.scene < 0 ? 0 : s.scene;
+    let t = 0;
+    for (let i = 0; i < cur; i++) t += d[i];
+    t += (s.scene < 0 || !s.started) ? 0 : s.el;
+    const total = d.reduce((a, b) => a + b, 0);
+    t = Math.max(0, Math.min(t + delta, total - 500));
+    let i = 0;
+    while (i < d.length - 1 && t >= d[i]) { t -= d[i]; i++; }
+    this.go(i, t);
+  }
+  fmt(ms) {
+    const t = Math.floor(ms / 1000);
+    const m = Math.floor(t / 60);
+    const sec = t % 60;
+    return m + ':' + (sec < 10 ? '0' : '') + sec;
+  }
+  renderVals() {
+    const s = this.state;
+    const d = this.durs();
+    const total = d.reduce((a, b) => a + b, 0);
+    const cur = s.scene < 0 ? 0 : s.scene;
+    let done = 0;
+    for (let i = 0; i < cur; i++) done += d[i];
+    done += s.scene < 0 ? 0 : s.el;
+    const vis = s.started ? s.scene : -2;
+    const chapters = this.labels().map((label, i) => ({
+      label: label,
+      cls: s.started && i === cur ? 'on' : (s.started && i < cur ? 'done' : ''),
+      go: () => this.go(i)
+    }));
+    return {
+      s0: vis === 0, s1: vis === 1, s2: vis === 2, s3: vis === 3, s4: vis === 4, s5: vis === 5, s6: vis === 6, s7: vis === 7,
+      showCover: !s.started,
+      pauseCls: s.playing ? '' : 'paused',
+      isPlaying: s.playing,
+      notPlaying: !s.playing,
+      playLabel: s.playing ? 'Pause' : (s.ended ? 'Replay' : 'Play'),
+      progressW: (Math.min(1, done / total) * 100).toFixed(2) + '%',
+      timeLabel: this.fmt(done) + ' / ' + this.fmt(total),
+      chapters: chapters,
+      steps: [1, 2, 3, 4, 5, 6, 7].map((n) => ({ n: n, on: s.started && s.scene >= 0 && s.scene === n })),
+      showSubs: s.subsOn && s.started,
+      subs: (() => {
+        const L = s.scene >= 0 ? this.subLines()[s.scene] : [];
+        let act = -1;
+        L.forEach((c, i) => { if (s.el >= c[0]) act = i; });
+        return L.map((c, i) => ({ text: c[1], on: i === act }));
+      })(),
+      subsOn: s.subsOn,
+      subsLabel: s.subsOn ? 'Hide captions' : 'Show captions',
+      subsColor: s.subsOn ? '#8FD16F' : '#A9B8CC',
+      toggleSubs: () => this.setState({ subsOn: !this.state.subsOn }),
+      musicOn: s.music,
+      musicOff: !s.music,
+      musicLabel: s.music ? 'Music on' : 'Music off',
+      toggleMusic: () => {
+        const on = !this.state.music;
+        this.setState({ music: on }, () => {
+          if (!on) this.musicStop(0.6);
+          else if (this.state.playing) this.musicStart();
+        });
+      },
+      togglePlay: () => {
+        if (!this.state.started || this.state.ended) this.go(0);
+        else {
+          const playing = !this.state.playing;
+          if (playing) this.musicResume(); else this.musicPause();
+          this.setState({ playing: playing });
+        }
+      },
+      replay: () => this.go(0),
+      back10: () => this.jump(-10000),
+      fwd10: () => this.jump(10000),
+      prev: () => this.go(Math.max(0, cur - 1)),
+      next: () => this.go(Math.min(d.length - 1, cur + 1))
+    };
+  }
+}
+
+Player.prototype.setState = function (obj, cb) { Object.assign(this.state, obj); this.render(); if (cb) cb(); };
+Player.prototype.render = function () {
+  const v = this.renderVals();
+  const $ = (id) => document.getElementById(id);
+  const s = this.state;
+  const vis = s.started ? s.scene : -2;
+  if (vis !== this._vis) {
+    this._vis = vis;
+    const tpl = $('scene-' + vis);
+    $('sceneHost').innerHTML = tpl ? tpl.innerHTML : '';
+  }
+  $('stage').classList.toggle('paused', !s.playing);
+  $('cover').hidden = !v.showCover;
+  const st = v.steps.find((x) => x.on);
+  const stn = st ? st.n : 0;
+  if (stn !== this._step) { this._step = stn; $('steps').innerHTML = stn ? STEP_HTML.split('{{st.n}}').join(String(stn)) : ''; }
+  const sb = v.showSubs ? v.subs.find((x) => x.on) : null;
+  const key = sb ? s.scene + '|' + sb.text : '';
+  if (key !== this._sub) {
+    this._sub = key;
+    $('subs').innerHTML = '';
+    if (sb) { const d = document.createElement('div'); d.innerHTML = SUB_OPEN + '</div>'; d.firstChild.textContent = sb.text; $('subs').appendChild(d.firstChild); }
+  }
+  $('prog').style.width = v.progressW;
+  $('timeLabel').textContent = v.timeLabel;
+  $('playLabel').textContent = v.playLabel;
+  $('playBtn').setAttribute('aria-label', v.playLabel);
+  $('icoPause').hidden = !v.isPlaying; $('icoPlay').hidden = v.isPlaying;
+  $('musicLabel').textContent = v.musicLabel; $('musicBtn').setAttribute('aria-label', v.musicLabel); $('musicBtn').setAttribute('aria-pressed', String(v.musicOn));
+  $('icoMusicOn').hidden = !v.musicOn; $('icoMusicOff').hidden = v.musicOn;
+  $('subsBtn').setAttribute('aria-label', v.subsLabel); $('subsBtn').setAttribute('aria-pressed', String(v.subsOn)); $('subsIcon').setAttribute('stroke', v.subsColor);
+  const ck = v.chapters.map((c) => c.cls).join(',');
+  if (ck !== this._chips) {
+    this._chips = ck;
+    const host = $('chapters'); host.innerHTML = '';
+    v.chapters.forEach((c, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip ' + c.cls; b.textContent = c.label;
+      b.addEventListener('click', () => this.go(i)); host.appendChild(b);
+    });
+  }
+};
+const P = new Player();
+const call = (k) => () => P.renderVals()[k]();
+document.getElementById('coverPlay').addEventListener('click', call('togglePlay'));
+document.getElementById('playBtn').addEventListener('click', call('togglePlay'));
+document.getElementById('replayBtn').addEventListener('click', call('replay'));
+document.getElementById('prevBtn').addEventListener('click', call('prev'));
+document.getElementById('back10Btn').addEventListener('click', call('back10'));
+document.getElementById('fwd10Btn').addEventListener('click', call('fwd10'));
+document.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') { e.preventDefault(); call('back10')(); } else if (e.key === 'ArrowRight') { e.preventDefault(); call('fwd10')(); } else if (e.key === ' ' && e.target === document.body) { e.preventDefault(); call('togglePlay')(); } });
+document.getElementById('nextBtn').addEventListener('click', call('next'));
+document.getElementById('musicBtn').addEventListener('click', call('toggleMusic'));
+document.getElementById('subsBtn').addEventListener('click', call('toggleSubs'));
+P.render();
+P.componentDidMount();
+
+</script>
+
+<style>
+#chapters .chip{padding-left:6px!important;padding-right:6px!important;font-size:11.5px!important}
+#hx-open{position:fixed;top:12px;right:12px;z-index:1000;height:40px;padding:0 16px;border-radius:20px;border:none;background:#2E7D32;color:#fff;font:700 14px Lato,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+#hx-open:focus-visible,#hx-close:focus-visible{outline:3px solid #FFD27A;outline-offset:2px}
+#hx-modal{position:fixed;inset:0;z-index:1001;background:rgba(5,12,24,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+#hx-modal[hidden]{display:none}
+#hx-box{width:min(720px,100%);max-height:calc(100vh - 32px);overflow-y:auto;display:flex;flex-direction:column;gap:12px;background:#fff;color:#0B2545;border-radius:18px;padding:20px;font-family:Lato,system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#hx-box h2{margin:0;font:700 22px Lexend,Lato,sans-serif}
+#hx-box p{margin:0;font-size:14px;color:#3B4F6B;line-height:1.5}
+#hx-box table{border-collapse:collapse;width:100%;font-size:14px}
+#hx-box td{padding:10px;border-bottom:1px solid #DCE1E8;vertical-align:top;line-height:1.45}
+#hx-box td:first-child{white-space:nowrap;width:170px}
+.hx-dot{display:inline-block;width:12px;height:12px;border-radius:6px;border:1.5px solid #5B6474;margin-right:8px;vertical-align:-1px}
+#hx-close{align-self:flex-start;height:40px;padding:0 18px;border-radius:20px;border:1px solid #DCE1E8;background:#fff;color:#0B2545;font:700 15px Lato,system-ui,sans-serif;cursor:pointer}
+</style>
+<button type="button" id="hx-open">Status cheat sheet</button>
+<div id="hx-modal" hidden role="dialog" aria-modal="true" aria-labelledby="hx-title">
+<div id="hx-box">
+<h2 id="hx-title">Omni-Channel status cheat sheet</h2>
+<p>Find it in Salesforce: bottom bar &rsaquo; <b>Omni-Channel</b> &rsaquo; status dropdown. Only <b>Available - Case</b> receives new cases.</p>
+<table><tr><td><span class="hx-dot" style="background:#2E7D32"></span><b>Available - Case</b></td><td>Your default. From the start of shift. Stay Available in Team meetings and company Town Halls.</td></tr><tr><td><span class="hx-dot" style="background:#E8892B"></span><b>Busy</b></td><td>Active bridge calls (post it in Customer Support Internal), the email shift and the Cases Requiring Response report, or covering as Buddy.</td></tr><tr><td><span class="hx-dot" style="background:#E8892B"></span><b>On Break</b></td><td>Your 60-minute lunch and your two 15-minute breaks. Back? Available again right away.</td></tr><tr><td><span class="hx-dot" style="background:#FFFFFF"></span><b>Offline</b></td><td>End of shift, done for the day. First, enter any outstanding time in the cases you&rsquo;ve worked; meetings or trainings go in My Day.</td></tr><tr><td><span class="hx-dot" style="background:#5867E8"></span><b>On-call</b></td><td>No specific status needed. Just work the cases that arrive.</td></tr></table>
+<p><b>Golden rule:</b> switch back to Available - Case as soon as you&rsquo;re done.</p>
+<button type="button" id="hx-close">Close</button>
+</div></div>
+<script>
+(function(){
+  var m = document.getElementById('hx-modal');
+  document.getElementById('hx-open').addEventListener('click', function(){ m.hidden = false; document.getElementById('hx-close').focus(); });
+  document.getElementById('hx-close').addEventListener('click', function(){ m.hidden = true; });
+  m.addEventListener('click', function(e){ if (e.target === m) m.hidden = true; });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !m.hidden) m.hidden = true; });
+})();
+</script>
+</body>
+</html>
